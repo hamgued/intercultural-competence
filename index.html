@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intercultural Competence: Self-study Coursebook</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lab-teal: #069494; --lab-teal-light: #e6f7f7; --lab-black: #1a1a1a; --lab-white: #ffffff;
+  --lab-grey-mid: #555555; --lab-grey-light: #f5f5f5; --lab-grey-border: #e0e0e0;
+  --lab-footer-bg: #1a1a1a; --lab-footer-text: #cccccc;
+  --green: #057a55; --green-light: #def7ec; --red: #dc2626; --red-light: #fee2e2;
+  --yellow: #c27803; --yellow-light: #fdf6b2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; color: var(--lab-black); background: var(--lab-grey-light); line-height: 1.6; font-size: 1rem; }
+a { color: var(--lab-teal); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--lab-teal); outline-offset: 2px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+header.top { position: sticky; top: 0; z-index: 10; background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+.brand { font-weight: 700; }
+.credit { font-size: 0.875rem; color: var(--lab-grey-mid); }
+.hero { background: var(--lab-teal); color: var(--lab-white); padding: 64px 0; text-align: center; }
+.hero h1 { font-size: 2.5rem; margin: 0 0 12px; line-height: 1.2; }
+.hero p { margin: 0 auto; max-width: 720px; font-size: 1.125rem; }
+.hero .credit, .hero .credit a { color: var(--lab-white); }
+.badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.badges span { border: 1px solid var(--lab-white); padding: 4px 12px; font-size: 0.875rem; font-weight: 500; }
+.tabs-bar { background: var(--lab-white); border-bottom: 1px solid var(--lab-grey-border); }
+.tabs-bar .wrap { display: flex; flex-wrap: wrap; }
+.tab-btn { font: inherit; font-size: 0.875rem; font-weight: 700; padding: 14px 18px; border: 0; background: transparent; color: var(--lab-grey-mid); cursor: pointer; }
+.tab-btn.active { background: var(--lab-teal); color: #fff; }
+main { padding: 48px 0 64px; }
+.panel { display: none; }
+.panel.active { display: block; }
+h2 { font-size: 1.75rem; margin: 0 0 16px; }
+h3 { font-size: 1.25rem; margin: 0 0 12px; }
+h4 { font-size: 1rem; margin: 0 0 8px; }
+.card { background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 24px; margin-bottom: 24px; }
+.prose { max-width: 760px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 24px; }
+.grid .card { margin-bottom: 0; }
+.note { background: var(--lab-teal-light); border-left: 4px solid var(--lab-teal); padding: 12px 16px; margin: 16px 0; }
+.warn { background: var(--yellow-light); border-left: 4px solid var(--yellow); padding: 12px 16px; margin: 16px 0; }
+.kt { background: var(--lab-teal-light); font-weight: 700; padding: 0 3px; }
+.meta { font-size: 0.875rem; color: var(--lab-grey-mid); margin-bottom: 4px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.pick button { font: inherit; font-size: 0.875rem; font-weight: 700; padding: 8px 14px; border: 1px solid var(--lab-teal); background: var(--lab-white); color: var(--lab-teal); cursor: pointer; }
+.pick button.active { background: var(--lab-teal); color: #fff; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+th, td { border: 1px solid var(--lab-grey-border); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--lab-grey-light); }
+.scroll { overflow-x: auto; }
+.phrases li { margin-bottom: 4px; }
+.err td:first-child { color: var(--red); text-decoration: line-through; }
+.err td:nth-child(2) { color: var(--green); font-weight: 500; }
+.q { border-top: 1px solid var(--lab-grey-border); padding: 16px 0; }
+.q:first-child { border-top: 0; }
+.q label { display: block; padding: 6px 8px; cursor: pointer; }
+.q label:hover { background: var(--lab-grey-light); }
+.fb { margin-top: 8px; padding: 10px 14px; display: none; }
+.fb.ok { display: block; background: var(--green-light); border-left: 4px solid var(--green); }
+.fb.no { display: block; background: var(--red-light); border-left: 4px solid var(--red); }
+.btn { font: inherit; font-weight: 700; padding: 10px 20px; border: 0; background: var(--lab-teal); color: #fff; cursor: pointer; margin-right: 8px; }
+.btn.secondary { background: var(--lab-white); color: var(--lab-teal); border: 1px solid var(--lab-teal); }
+.score { font-size: 1.25rem; font-weight: 700; margin: 16px 0 0; }
+.answers h3 { margin-top: 32px; }
+.answers ol li { margin-bottom: 10px; }
+.sources li { margin-bottom: 8px; }
+figure.card { margin: 0 0 24px; }
+figure.card svg { display: block; width: 100%; min-width: 540px; height: auto; max-width: 720px; font-family: inherit; }
+.ctl { display: block; font-weight: 500; margin-top: 16px; }
+input[type=range] { width: 100%; max-width: 560px; accent-color: var(--lab-teal); }
+.readout { background: var(--lab-teal-light); padding: 12px 16px; margin-top: 12px; }
+.readout p { margin: 0 0 4px; }
+.readout ul { margin: 0; padding-left: 20px; }
+.statement { font-size: 1.125rem; font-weight: 500; border-left: 4px solid var(--lab-teal); padding: 10px 16px; background: var(--lab-grey-light); }
+.stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stages button { font: inherit; font-size: 0.875rem; font-weight: 700; padding: 10px; border: 1px solid var(--lab-teal); background: var(--lab-white); color: var(--lab-teal); cursor: pointer; text-align: left; }
+.stages button:disabled { cursor: default; }
+.stages button.right { background: var(--green-light); border-color: var(--green); color: var(--green); }
+.stages button.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+.slgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 12px; }
+.slgrid label { font-size: 0.8125rem; font-weight: 700; text-align: center; }
+.slgrid input { display: block; width: 100%; }
+.chk { margin-right: 16px; font-size: 0.9375rem; }
+figure.widget h3 { margin-top: 0; }
+figure.widget > div[data-w] { scroll-margin-top: 80px; }
+.deep h4 { margin-top: 24px; font-size: 1.0625rem; }
+.deep h4:first-of-type { margin-top: 8px; }
+.case-q li { margin-bottom: 12px; }
+.case-q details { margin-top: 6px; }
+.case-q summary { cursor: pointer; color: var(--lab-teal); font-weight: 700; font-size: 0.9375rem; }
+.case-q details p { background: var(--lab-teal-light); padding: 10px 14px; margin: 8px 0 0; }
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--lab-teal); }
+.timeline li { position: relative; padding: 6px 0 10px 20px; display: grid; grid-template-columns: 88px 1fr; gap: 8px; }
+.timeline li::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; background: var(--lab-teal); }
+.timeline .yr { font-weight: 700; color: var(--lab-teal); }
+.hf-ctl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.hf-ctl select { font: inherit; padding: 9px 10px; border: 1px solid var(--lab-grey-border); min-width: 240px; max-width: 100%; background: var(--lab-white); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.hf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--lab-grey-border); padding: 4px 4px 4px 10px; font-size: 0.875rem; font-weight: 500; background: var(--lab-white); }
+.chip .sw { width: 12px; height: 12px; display: inline-block; }
+.chip button { font: inherit; border: 0; background: transparent; cursor: pointer; font-size: 1rem; line-height: 1; padding: 2px 6px; color: var(--lab-grey-mid); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#hf-table, .gl-table { margin-top: 16px; font-size: 0.8125rem; }
+.gl-table th { font-size: 0.75rem; }
+.st-list { padding-left: 24px; }
+.st-list li { margin-bottom: 14px; }
+.st-list li p { margin: 0 0 6px; font-weight: 500; }
+.st-scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.st-scale label { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.75rem; text-align: center; padding: 6px 2px; border: 1px solid var(--lab-grey-border); cursor: pointer; background: var(--lab-white); }
+.st-scale label:has(input:checked) { border-color: var(--lab-teal); background: var(--lab-teal-light); font-weight: 700; }
+.st-scale input { accent-color: var(--lab-teal); }
+.st-match { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.st-match > div { border: 1px solid var(--lab-grey-border); padding: 12px 16px; }
+.st-match h4 { margin: 0 0 4px; font-size: 0.9375rem; color: var(--lab-grey-mid); }
+.st-big { font-size: 1.25rem; font-weight: 700; margin: 0; }
+.df-filt { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 12px; }
+.df-filt .sw, .df-list .sw { width: 12px; height: 12px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+.df-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+.df-detail { border-left: 4px solid var(--lab-teal); background: var(--lab-grey-light); padding: 14px 16px; min-height: 200px; }
+.df-detail h4 { margin: 2px 0 8px; }
+.df-detail p { margin: 0 0 8px; font-size: 0.9375rem; }
+.df-def { font-size: 1rem !important; }
+.df-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.df-list button { font: inherit; font-size: 0.8125rem; font-weight: 500; padding: 6px 10px; border: 1px solid var(--lab-grey-border); background: var(--lab-white); cursor: pointer; }
+.df-list button.active { border-color: var(--lab-teal); color: var(--lab-teal); font-weight: 700; }
+.df-pt { cursor: pointer; outline: none; }
+.df-pt:focus circle:first-child { stroke: var(--lab-black); stroke-width: 3; }
+.hf-wrap { position: relative; }
+.hf-tip { position: fixed; z-index: 50; max-width: 280px; background: var(--lab-white); border: 1px solid var(--lab-teal); border-left: 4px solid var(--lab-teal); padding: 10px 12px; font-size: 0.8125rem; line-height: 1.45; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+.hf-tip p { margin: 4px 0 0; }
+.hf-tip .hf-lh { color: var(--lab-grey-mid); }
+.hf-tip .hf-val { font-weight: 700; color: var(--lab-teal); margin-bottom: 4px; }
+.hf-lab { cursor: help; outline: none; }
+.uc-band { cursor: help; outline: none; }
+.uc-band.on .uc-bg, .uc-band:focus .uc-bg { fill: var(--lab-teal-light); }
+.hf-lab:focus text { fill: var(--lab-teal); }
+#hf-svg rect[data-dim] { cursor: help; }
+.term-q { font: inherit; width: 100%; max-width: 420px; padding: 9px 12px; border: 1px solid var(--lab-grey-border); margin-bottom: 4px; }
+#term-table td:first-child { white-space: nowrap; }
+details.acc { border: 1px solid var(--lab-grey-border); margin: 0 0 8px; background: var(--lab-white); }
+details.acc > summary { list-style: none; cursor: pointer; padding: 12px 44px 12px 16px; font-weight: 700; color: var(--lab-black); position: relative; font-size: 1rem; }
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc > summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; font-weight: 400; color: var(--lab-teal); }
+details.acc[open] > summary::after { content: "–"; }
+details.acc[open] > summary { border-bottom: 1px solid var(--lab-grey-border); color: var(--lab-teal); }
+details.acc > summary:hover { background: var(--lab-teal-light); }
+details.acc > .acc-body, details.acc > ol { padding: 4px 16px 8px; }
+details.acc.acc-card { margin-bottom: 24px; }
+details.acc.acc-card > figure.card { margin: 0; border: 0; }
+details.acc.acc-card > summary { padding-top: 16px; padding-bottom: 16px; }
+.acc-wrap { padding: 0 !important; border: 0 !important; background: transparent !important; }
+.acc-wrap > details.acc { margin: 0; }
+.acc-note { margin-bottom: 12px; }
+.linkbtn { font: inherit; font-size: 0.875rem; font-weight: 700; color: var(--lab-teal); background: none; border: 0; padding: 0 0 0 6px; cursor: pointer; text-decoration: underline; }
+.practice { border-left: 4px solid var(--lab-teal); }
+.practice .skill { font-size: 1.0625rem; }
+.my8 { display: grid; gap: 6px; margin-top: 12px; }
+.my8-row { display: grid; grid-template-columns: 130px 1fr 1fr; gap: 12px; align-items: center; font-size: 0.875rem; }
+.my8-name { font-weight: 700; }
+.my8-row label { display: flex; align-items: center; gap: 6px; }
+.my8-row input { flex: 1; min-width: 80px; accent-color: var(--lab-teal); }
+.my8-row label:last-child input { accent-color: #c27803; }
+@media (max-width: 600px) { .my8-row { grid-template-columns: 1fr; gap: 2px; margin-bottom: 8px; } }
+figcaption { font-size: 0.875rem; color: var(--lab-grey-mid); margin-top: 12px; max-width: 720px; }
+footer { background: var(--lab-footer-bg); color: var(--lab-footer-text); padding: 32px 0; font-size: 0.875rem; }
+footer a { color: var(--lab-footer-text); }
+@media (max-width: 768px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .slgrid { grid-template-columns: repeat(3, 1fr); }
+  .stages { grid-template-columns: repeat(2, 1fr); }
+  .df-grid { grid-template-columns: 1fr; }
+  .st-match { grid-template-columns: 1fr; }
+  header.top { position: static; }
+  main { padding: 40px 0; }
+}
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding: 40px 0; }
+  .hero h1 { font-size: 1.9rem; }
+}
+
+.video { position: relative; padding-top: 56.25%; margin-bottom: 12px; background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.vgrid h4 { margin: 0 0 8px; }
+.reading h4 { margin-top: 28px; font-size: 1.125rem; }
+.reading h4:first-child { margin-top: 0; }
+@media (max-width: 768px) { .vgrid { grid-template-columns: 1fr; } }
+.prose { max-width: none; }
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+.mod-list { background: var(--lab-white); border: 1px solid var(--lab-grey-border); position: sticky; top: 72px; }
+.mod-btn { display: block; width: 100%; text-align: left; font: inherit; border: 0; border-bottom: 1px solid var(--lab-grey-border); background: var(--lab-white); padding: 12px 16px; cursor: pointer; }
+.mod-btn:last-child { border-bottom: 0; }
+.mod-btn small { display: block; color: var(--lab-grey-mid); font-size: 0.8rem; font-weight: 700; }
+.mod-btn:hover:not(.active) { background: var(--lab-teal-light); }
+.mod-btn.active { background: var(--lab-teal); color: #fff; }
+.mod-btn.active small { color: #fff; }
+.mod-btn:focus-visible, .opt:focus-visible, .tab-btn:focus-visible { outline: 3px solid var(--lab-black); outline-offset: 2px; }
+.meta { font-weight: 700; }
+th { background: var(--lab-teal); color: #fff; font-size: 0.875rem; }
+.table-scroll { overflow-x: auto; }
+details.acc { margin-bottom: 10px; }
+details.acc > summary { padding: 16px 48px 16px 24px; font-size: 1.1rem; color: var(--lab-black); }
+details.acc[open] > summary { color: var(--lab-black); }
+details.acc > summary::after { right: 24px; }
+details.acc > .acc-body { padding: 16px 24px 20px; }
+.acc-tools { display: flex; gap: 8px; justify-content: flex-end; margin: 4px 0 10px; }
+.acc-toggle { font: inherit; font-size: 0.875rem; font-weight: 700; background: var(--lab-white); border: 1px solid var(--lab-teal); color: var(--lab-teal); padding: 6px 12px; cursor: pointer; }
+.fig-in { margin: 0; }
+.fig-in svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; font-family: inherit; }
+.fig-in > .scroll svg { min-width: 540px; }
+.acc-body figure.widget [data-w] > h3:first-child { display: none; }
+details.practice { border-left: 4px solid var(--lab-teal); }
+.q { background: var(--lab-white); border: 1px solid var(--lab-grey-border); border-top: 1px solid var(--lab-grey-border); padding: 20px 24px; margin-bottom: 16px; }
+.q:first-child { border-top: 1px solid var(--lab-grey-border); }
+.q-text { font-weight: 700; margin-bottom: 10px; }
+.opt { display: block; width: 100%; text-align: left; font: inherit; background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 10px 14px; margin: 6px 0; cursor: pointer; color: var(--lab-black); }
+.opt:hover:not(:disabled) { border-color: var(--lab-teal); }
+.opt:disabled { cursor: default; }
+.opt.correct { background: var(--green-light); border-left: 4px solid var(--green); }
+.opt.incorrect { background: var(--red-light); border-left: 4px solid var(--red); }
+.fb { display: block; margin-top: 10px; }
+.score { position: sticky; top: 50px; background: var(--lab-white); border: 1px solid var(--lab-grey-border); padding: 12px 16px; margin: 0 0 16px; font-size: 1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; z-index: 5; }
+.score .btn { margin-right: 0; }
+.quiz-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.quiz-picker button { font: inherit; font-size: 0.875rem; font-weight: 700; background: var(--lab-white); border: 1px solid var(--lab-teal); color: var(--lab-teal); padding: 8px 14px; cursor: pointer; }
+.quiz-picker button.active { background: var(--lab-teal); color: #fff; }
+.key-list { margin: 0; padding-left: 22px; }
+.key-list li { margin-bottom: 10px; }
+.key-ans { color: var(--green); font-weight: 700; }
+@media (max-width: 768px) { .layout { grid-template-columns: minmax(0, 1fr); } .mod-list { position: static; } .score { top: 0; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="brand">Intercultural Competence</span>
+  <span class="credit">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank" rel="noopener">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank" rel="noopener">LAB University of Applied Sciences</a>)</span>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Intercultural Competence: Self-study Coursebook</h1>
+  <p>Six modules on what culture is, how stereotypes and identities work, how cultures are compared, how communication styles differ, and how people adapt and work across cultures</p>
+  <p class="credit" style="margin-top:14px">Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank" rel="noopener">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank" rel="noopener">LAB University of Applied Sciences</a>)</p>
+</div></section>
+
+<nav class="tabs-bar" aria-label="Sections"><div class="wrap" role="tablist">
+  <button class="tab-btn active" data-tab="start" role="tab">Start here</button>
+  <button class="tab-btn" data-tab="modules" role="tab">Modules</button>
+  <button class="tab-btn" data-tab="terms" role="tab">Key terms</button>
+  <button class="tab-btn" data-tab="quiz" role="tab">Quiz</button>
+  <button class="tab-btn" data-tab="sources" role="tab">Sources</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<section class="panel active" id="start">
+  <h2>Welcome</h2>
+  <div class="card prose">
+    <h3>How this course works</h3>
+    <p>The course has two aims that belong together. The first is <strong>understanding</strong>: the models that describe cultural difference, and what they leave out. The second is <strong>practice</strong>: skills you can use in real encounters, such as checking understanding, describing before you judge, and making expectations explicit.</p>
+    <p>Each module covers the topic of one class. Study it before the class, so that class time can be used for discussion and group work.</p>
+    <h3>How to use the modules</h3>
+    <ol>
+      <li>Watch the module video.</li>
+      <li>Read the module reading. Pay attention to the highlighted key terms.</li>
+      <li>Study the diagrams and try the interactive tools.</li>
+      <li>Read the <em>Think critically</em> point.</li>
+      <li>Try the practice task.</li>
+      <li>Do the module quiz on the Quiz tab.</li>
+    </ol>
+    <p>When you have finished all modules, do the "All modules" quiz. Use the Key terms tab to check what a term means.</p>
+    <div class="note">The coursebook works best on a computer or tablet. On a phone, some tables and diagrams need sideways scrolling.</div>
+  </div>
+  <h2>Modules</h2>
+  <div class="grid" id="module-map"></div>
+</section>
+
+<section class="panel" id="modules">
+  <div class="layout">
+    <div class="mod-list" id="mod-list"></div>
+    <div id="module-view"></div>
+  </div>
+</section>
+
+<section class="panel" id="terms">
+  <h2>Key terms</h2>
+  <div class="card prose">
+    <p>Short definitions of the key terms in this coursebook. The last column shows the module where each term appears.</p>
+    <label for="term-q" class="ctl">Search</label>
+    <input type="search" id="term-q" class="term-q" placeholder="Type a term, for example values">
+    <p class="meta" id="term-n"></p>
+    <div class="table-scroll"><table id="term-table"></table></div>
+  </div>
+</section>
+
+<section class="panel" id="quiz">
+  <h2>Quiz</h2>
+  <div class="quiz-picker" id="quiz-pick"></div>
+  <div class="score" id="score"></div>
+  <div id="quiz-view"></div>
+</section>
+
+<section class="panel" id="sources">
+  <h2>Sources</h2>
+  <div class="card prose">
+    <h3>Online tool</h3>
+    <p><a href="https://geerthofstede.com/country-comparison-bar-charts/" target="_blank" rel="noopener">Hofstede country comparison bar charts</a>: compare the scores of several countries on the six dimensions.</p>
+    <h3>References</h3>
+    <ul class="sources" id="source-list"></ul>
+  </div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">
+  Designed by <a href="https://www.linkedin.com/in/hagu1/" target="_blank" rel="noopener">Hamid Guedra</a> (Language Centre, <a href="https://lab.fi/en" target="_blank" rel="noopener">LAB University of Applied Sciences</a>)
+</div></footer>
+
+<script>
+const MODULES = [];
+
+MODULES.push({
+  id: 1, title: "What is culture?",
+  intro: "Culture has no single definition. This module gives you several ways to think about it: as collective programming, as layers, as large and small groups, and as something many fields of study look at differently.",
+  reading: `<h4>No single definition</h4>
+<p>In the early 1950s, two anthropologists collected more than 160 definitions of <span class="kt">culture</span> (Kroeber &amp; Kluckhohn, 1952). Researchers still do not agree on one. This is not a weakness. It shows that culture is complex, and that different people look at it from different angles.</p>
+<p>Most definitions share three ideas. First, culture is <strong>collective</strong>: it belongs to groups, not to one person alone. Second, culture is <strong>learned</strong>, not inherited. Nobody is born speaking Finnish or knowing when to shake hands. Third, culture shapes how people think, feel and act, often without them noticing.</p>
+
+<h4>Culture as collective programming</h4>
+<p>Geert Hofstede describes culture as <span class="kt">the collective programming of the mind</span>. By this he means the shared patterns of thinking, feeling and acting that make members of one group different from members of another. We learn these patterns from our family, school, friends, media and work.</p>
+<p>"Programming" is a metaphor. People are not computers. They can question what they have learned, and they can change it. But the metaphor is useful because it reminds us that much of our behaviour feels natural only because we learned it early and practised it often.</p>
+<p>Hofstede separates three levels of what he calls mental programming:</p>
+<div class="scroll"><table>
+<tr><th>Level</th><th>Belongs to</th><th>Inherited or learned?</th><th>Example</th></tr>
+<tr><td>Human nature</td><td>Everyone</td><td>Inherited</td><td>Feeling fear, joy or anger; needing other people</td></tr>
+<tr><td>Culture</td><td>A group</td><td>Learned</td><td>How you show anger, and whether you show it at work</td></tr>
+<tr><td>Personality</td><td>One person</td><td>Both</td><td>Being a calm or an impatient person</td></tr>
+</table></div>
+<p>The model helps us avoid two common mistakes. The first is to explain personality as culture: "She is quiet because she is Finnish." She may simply be a quiet person. The second is to treat a cultural habit as human nature: "Everyone knows you should be on time." Not everyone learned the same thing about time.</p>
+
+<h4>Analogies: the onion, the iceberg and the lens</h4>
+<p>Because culture is hard to see, people describe it with analogies.</p>
+<p>Hofstede's <span class="kt">onion model</span> describes culture in layers. The outer layers are <span class="kt">practices</span>: things you can see. <strong>Symbols</strong> are words, gestures, dress and brands. <strong>Heroes</strong> are people a group admires, real or fictional. <strong>Rituals</strong> are shared ways of doing things, such as greetings, meetings and holidays. At the centre are <span class="kt">values</span>: what a group sees as good, right and normal. You cannot see values directly. You guess them from what people do.</p>
+<p>The <span class="kt">iceberg model</span> makes a similar point. A small part of culture is visible above the water: food, dress, language, music and behaviour. The much larger part lies below: values, beliefs and assumptions about time, respect, family and work. Conflicts often start below the waterline, where people cannot see them.</p>
+<p>A third analogy is the <span class="kt">cultural lens</span>. We see the world through our culture, like looking through glasses. It is difficult to notice your own lens until you meet someone who wears a different one.</p>
+<p>Some textbooks also use a pyramid, like Hofstede's three levels above. Each analogy shows something and hides something. The onion and the iceberg, for example, suggest fixed layers. Real cultures change all the time.</p>
+
+<h4>Macroculture, microculture and small cultures</h4>
+<p>A <span class="kt">macroculture</span> is a large culture shared by many people, such as a nation or a large language group. Inside every macroculture there are many <span class="kt">microcultures</span>, also called <span class="kt">subcultures</span>: regions, generations, professions, religions, hobbies and online communities.</p>
+<p>Macrocultures usually change slowly. National values do not change much from one year to the next. Microcultures can change quickly. Think of how fast slang, music styles or online trends move among young people.</p>
+<p>A related idea separates <span class="kt">large cultures</span>, such as nations and ethnic groups, from <span class="kt">small cultures</span>, and argues that small cultures are often more important for understanding behaviour (Holliday, 1999). A small culture is any group with shared practices: a workplace, a class, a sports team or a group of friends. Everyone belongs to many small cultures at the same time.</p>
+<p>This means that a person is never only "Finnish" or only "Chinese". A Finnish engineering student who plays floorball, works in a café and speaks Swedish at home belongs to at least five cultures at once.</p>
+
+<h4>What shapes a culture?</h4>
+<p>Cultures are shaped by <strong>internal</strong> and <strong>external</strong> factors.</p>
+<ul><li><strong>Internal factors</strong> come from inside the group: its history, language, religion, geography, education system and shared experiences.</li>
+<li><strong>External factors</strong> come from outside: contact with other cultures, migration, trade, technology, media and globalisation.</li></ul>
+<p>For example, sauna is an old Finnish tradition shaped by internal factors. The large number of English words used in many Finnish workplaces today is the result of external factors. Both are part of Finnish culture now.</p>
+
+<h4>Culture as an interdisciplinary phenomenon</h4>
+<p>Many fields of study research culture, and each asks a different question.</p>
+<div class="scroll"><table>
+<tr><th>Field</th><th>Typical question</th></tr>
+<tr><td>Anthropology</td><td>How do people in a group live, and what do their practices mean to them?</td></tr>
+<tr><td>Psychology</td><td>How does culture shape thinking, feeling and behaviour? Can values be measured?</td></tr>
+<tr><td>Sociology</td><td>How do groups, institutions and social classes shape culture?</td></tr>
+<tr><td>Linguistics</td><td>How are language and culture connected, for example in politeness?</td></tr>
+<tr><td>Communication studies</td><td>How do people create meaning when they interact?</td></tr>
+<tr><td>Business and management</td><td>How does culture affect teams, leadership, negotiation and markets?</td></tr>
+<tr><td>Cultural studies</td><td>How are meanings and images of groups produced, and who has the power to produce them?</td></tr>
+</table></div>
+<p><em>Culture</em> has been called one of the two or three most complicated words in the English language (Williams, 1976). No single field can explain it alone. This course uses ideas from several of them.</p>
+
+<h4>Cross-cultural or intercultural?</h4>
+<p>Two terms appear often in this course. <span class="kt">Cross-cultural communication</span> compares how people communicate in different cultures, each studied separately. <span class="kt">Intercultural communication</span> studies what happens when people from different cultures actually meet. The difference matters: a comparison of two cultures cannot fully predict what happens when two people meet, because people adjust to each other.</p>
+
+<h4>Starting with yourself</h4>
+<p>It is easy to notice other people's culture and hard to notice your own. Your own habits feel normal, so they are invisible to you. This is why <span class="kt">self-awareness</span> is the first step in developing intercultural competence. Before you can understand why someone else acts differently, you need to know what you take for granted yourself: about time, politeness, silence, hierarchy and feedback.</p>`,
+  critical: "Most models in this course describe nations, because data is usually collected by country. But a country contains regions, languages, generations and professions. For every model, ask: who exactly is this describing?",
+  practice: { skill: "Talk about culture without speaking for a whole nation.",
+    task: "List five groups you belong to, for example your family, degree programme, workplace and hobby. For each, write one practice you would need to explain to an outsider. Next time someone asks what people from your country are like, answer from these small cultures: \"In my family…\", \"Where I grew up…\".",
+    notice: "Which of your groups shapes how you communicate most: your nationality or one of your small cultures?" },
+  quiz: [
+    { q: "A student says: \"Culture is something you are born with, like your eye colour.\" Which idea from the module does this contradict?", o: ["Culture belongs to groups, not to one person.", "Culture is learned, not inherited.", "Culture shapes how people think and act.", "National cultures change slowly."], a: 1, e: "Nobody is born with a culture; we learn it from family, school, friends, media and work. The other statements are true, but the student's claim does not contradict them." },
+    { q: "Someone says: \"She is quiet because she is Finnish.\" Which mistake does Hofstede's three-level model help you notice?", o: ["Treating a cultural habit as human nature", "Explaining personality as culture", "Treating human nature as personality"], a: 1, e: "Being quiet may simply be her personality. Explaining it by her nationality turns a personal trait into a cultural one." },
+    { q: "A national flag, the way colleagues greet each other every morning and a sports star everyone admires. In the onion model, these are all examples of …", o: ["values", "basic assumptions", "practices", "small cultures"], a: 2, e: "Symbols, rituals and heroes form the outer layers of the onion, called practices. Values are at the centre and cannot be seen directly." },
+    { q: "Two colleagues argue because one treats a deadline as a firm promise and the other treats it as a target. Where does the iceberg model place the cause of this conflict?", o: ["In the visible part: the words they use", "Below the waterline: assumptions about time", "Above the waterline: their behaviour at work"], a: 1, e: "The iceberg model places beliefs and assumptions about time and work below the waterline, where many conflicts start without people seeing them." },
+    { q: "Which change is most typical of a microculture rather than a macroculture?", o: ["A nation's attitude to authority shifting over decades", "Values about family changing over several generations", "New slang spreading among gamers within months", "A national language slowly adding new words"], a: 2, e: "Microcultures such as gaming communities can change quickly. National values and languages usually change slowly." },
+    { q: "A researcher studies Finnish and Brazilian managers separately and compares how each group runs meetings. What kind of research is this?", o: ["Intercultural communication research", "Cross-cultural communication research", "A study of microcultures"], a: 1, e: "Comparing cultures that are studied separately is cross-cultural. Intercultural research studies what happens when people from different cultures actually meet." }
+  ]
+});
+MODULES.push({
+  id: 2, title: "Stereotypes and identity",
+  intro: "Talking about groups always involves generalising. This module shows the difference between a careful generalisation and a stereotype, the barriers that make intercultural communication difficult, and how identities are claimed and given.",
+  reading: `<h4>We cannot avoid categories</h4>
+<p>The idea of culture itself involves putting people into categories. It is impossible to talk about any group without making a generalisation about what its members share. This has several consequences (Bennett, 2013):</p>
+<ul><li>People can be placed in different cultural categories, depending on what they are compared with. A woman from Lahti can be described as Finnish, Nordic, European, a woman, a student or a nurse.</li>
+<li><strong>Individual members vary</strong> in how much they share the group's common characteristics.</li>
+<li>To assume that every individual is a fixed representative of one group is the essence of <span class="kt">stereotyping</span>.</li></ul>
+<p>So the question is not whether we generalise. We all do. The question is how we use our generalisations.</p>
+
+<h4>Generalisations and stereotypes</h4>
+<p>Stereotypes have been called "pictures in our heads" (Lippmann, 1922): simple images that help us deal with a complex world. A <span class="kt">stereotype</span> is a fixed belief that every member of a group has the same traits. A <span class="kt">generalisation</span> is different. It describes a tendency in a group and stays open to new evidence.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Generalisation</th><th>Stereotype</th></tr>
+<tr><td>Claim</td><td>A tendency in a group</td><td>A trait of every member</td></tr>
+<tr><td>Use with individuals</td><td>A first guess</td><td>Applied automatically</td></tr>
+<tr><td>New evidence</td><td>Changes the belief</td><td>Is ignored</td></tr>
+<tr><td>Example</td><td>"Many Finns are comfortable with silence in conversation."</td><td>"Finns don't talk."</td></tr>
+</table></div>
+<p>A generalisation can be a useful first guess, a <span class="kt">hypothesis</span> to test. It becomes a problem when you apply it to every individual and do not change it when a person does not fit. Language gives you clues: words such as <em>always</em>, <em>never</em>, <em>all</em> and <em>typical</em> often signal a stereotype. Words such as <em>many</em>, <em>often</em>, <em>tend to</em> and <em>in my experience</em> signal a careful generalisation.</p>
+
+<h4>Positive stereotypes are still stereotypes</h4>
+<p>Stereotypes are not always negative. "Germans are punctual" or "Asians are good at maths" sound like compliments. But they still tell people how they should be before you have met them. A German colleague who is often late, or a Korean student who finds maths difficult, may feel judged. Positive stereotypes also limit people.</p>
+
+<h4>Where stereotypes come from</h4>
+<p>Stereotypes come from many sources: family, school, jokes, films, news, advertising and social media. They are strongest when we have little real contact with a group.</p>
+<p>Part of our self-esteem comes from the groups we belong to (Tajfel &amp; Turner, 1979). So we tend to see our own group, the <span class="kt">ingroup</span>, more positively than other groups, the <span class="kt">outgroups</span>. When an outgroup member does something negative, we often explain it by their culture. When an ingroup member does the same, we explain it by the situation. Imagine a colleague who is late. If she is "one of us", the bus was late. If she is from another country, "they are never on time".</p>
+<p>Stereotypes can support <span class="kt">prejudice</span>: a negative attitude towards a group and its members. But contact between groups can reduce prejudice, especially when the groups have equal status, shared goals and support from their institutions (Allport, 1954). A well-organised international project team meets many of these conditions.</p>
+
+<h4>Cultural barriers</h4>
+<p>Six common <span class="kt">stumbling blocks</span> make intercultural communication harder (Barna, 1994):</p>
+<ol><li><strong>Assumed similarity:</strong> believing that others think and act the way you do.</li>
+<li><strong>Language:</strong> not only vocabulary, but also directness, politeness and humour.</li>
+<li><strong>Nonverbal communication:</strong> gestures, eye contact, personal space and silence can mean different things.</li>
+<li><strong>Preconceptions and stereotypes:</strong> seeing the category instead of the person.</li>
+<li><strong>Tendency to evaluate:</strong> judging behaviour as good or bad before understanding it.</li>
+<li><strong>High anxiety:</strong> uncertainty in an unfamiliar situation, which makes people fall back on stereotypes.</li></ol>
+<p>Behind many of these barriers is <span class="kt">ethnocentrism</span> (Sumner, 1906). It means judging other groups by the standards of your own. Everyone starts from their own culture. Ethnocentrism becomes a problem when your own way is treated as the only normal way: "Their meetings are chaotic. They should learn to run them properly, like we do."</p>
+
+<h4>Identity</h4>
+<p>Your <span class="kt">identity</span> is your sense of who you are. Everyone has many identities at once: student, daughter or son, colleague, gamer, Finnish speaker, English speaker. Which identity matters most depends on the situation.</p>
+<p>In intercultural encounters, it matters who decides which identity counts. A useful distinction here is between avowed and ascribed identity (Collier &amp; Thomas, 1988). Your <span class="kt">avowed identity</span> is the identity you claim for yourself. Your <span class="kt">ascribed identity</span> is the identity other people give you. When the two match, communication feels easy. When they do not, people feel misunderstood or excluded.</p>
+<p>Imagine a woman who was born and grew up in Helsinki. Someone asks where she is from. She says "Helsinki", and they reply: "But where are you <em>really</em> from?" Her avowed identity is Finnish. The question ascribes a different one, and tells her that her own answer was not good enough. A stereotype is, in this sense, an ascribed identity.</p>
+<p>Identity is not only inside us (Hecht, 1993). It is also created in communication: in how we see ourselves, how we express ourselves, how others see us in our relationships, and what our groups share. These layers do not always match. Such a mismatch is called an <span class="kt">identity gap</span> (Jung &amp; Hecht, 2004). Many people know one example well: they feel funny and confident in their first language, but quiet and serious in English. Neither is the "real" person. Both are.</p>
+
+<h4>The danger of a single story</h4>
+<p>Many of our pictures of other groups come not from meeting people but from images and stories in the media. The Nigerian writer Chimamanda Ngozi Adichie (2009) calls this the <span class="kt">danger of a single story</span>. When she went to university in the United States, her roommate was surprised that she spoke English so well. The roommate knew only one story about Africa: a story of poverty and catastrophe. A single story is not always false, but it is incomplete. When it is told again and again, it becomes the only story people know.</p>
+
+<h4>From stereotype to curiosity</h4>
+<p>You cannot switch stereotypes off. But you can manage them. Notice when you use words like <em>always</em> and <em>never</em> about a group. Treat what you know about a culture as a question to check, not an answer. And let people tell you who they are: ask "Where did you grow up?" or "What brings you here?" instead of deciding for them.</p>`,
+  critical: "A stereotype is not only a wrong belief in one person's head. It is also repeated in films, news and jokes. When you meet an image of a group, ask who made it, and which people it leaves out.",
+  practice: { skill: "Catch a stereotype before it shapes what you do.",
+    task: "When someone from another group surprises or annoys you this week, stop and find two explanations that do not mention their nationality or culture: the situation, their personality, or a misunderstanding. Then rewrite one stereotype you have heard about Finns as a careful generalisation.",
+    notice: "Which explanation turned out to be closest to the truth?" },
+  quiz: [
+    { q: "A woman from Lahti can be described as Finnish, Nordic, European or a nurse. What point does this example make?", o: ["Each person has one main cultural category.", "Broad categories describe individuals accurately.", "Nationality is the most important category.", "The category depends on what we compare her with."], a: 3, e: "People can be placed in different cultural categories depending on the comparison (Bennett, 2013). No single category is the 'true' one." },
+    { q: "Which statement is a careful generalisation rather than a stereotype?", o: ["Finnish students are typically quiet in seminars.", "Many Finnish students like to think before speaking.", "Finnish students never interrupt anyone.", "Finnish students are always well prepared.", "A typical Finn listens more than he talks."], a: 1, e: "\"Many\" describes a tendency. Words such as typical, never and always often signal a stereotype." },
+    { q: "A manager tells a new Korean employee: \"You'll be great with the numbers. Koreans are good at maths.\" What is the main problem?", o: ["It is a careful generalisation, so there is no problem.", "It is a negative stereotype about Koreans.", "It sets an expectation before he knows the person.", "It shows assumed similarity between them."], a: 2, e: "Positive stereotypes are still stereotypes: they tell people how they should be before you have met them. The statement is not negative, and it does not assume the employee is like the manager." },
+    { q: "A Finnish team member is late: \"The bus must have been late.\" A team member from abroad is late: \"They're never on time.\" What does this show?", o: ["We explain our group by the situation and others by their culture.", "Contact between the groups is slowly reducing prejudice in the team.", "The two team members share the same ascribed identity at work.", "The team is minimising the cultural differences between its members."], a: 0, e: "We tend to see the ingroup more positively. The same behaviour is explained by the situation for 'us' and by culture for 'them'." },
+    { q: "Anna is sure her partners will understand her plan because \"it's just common sense\". Which of Barna's stumbling blocks is this?", o: ["Tendency to evaluate", "Preconceptions and stereotypes", "High anxiety", "Assumed similarity", "Language"], a: 3, e: "Anna believes others think the way she does. She is not judging her partners (evaluation) or seeing them through a stereotype." },
+    { q: "Mira feels funny and confident when she speaks Finnish, but quiet and serious in English meetings. Which concept describes this?", o: ["An ascribed identity", "An identity gap", "Assumed similarity", "Ethnocentrism"], a: 1, e: "An identity gap is a mismatch between layers of identity, for example between how you see yourself and how you express yourself. Nobody is giving Mira an identity from outside, so it is not ascribed identity." }
+  ]
+});
+MODULES.push({
+  id: 3, title: "Hofstede's six dimensions",
+  intro: "Geert Hofstede's model is the best-known framework for comparing national cultures. This module explains where it came from, what the six dimensions mean, how to read the country scores, and how to use them without stereotyping.",
+  reading: `<h4>Where the model comes from</h4>
+<p>In the late 1960s and early 1970s, the Dutch social psychologist Geert Hofstede worked at IBM. The company ran an attitude survey among its employees in more than 50 countries, and more than 100,000 questionnaires were collected. The survey was not designed to study national culture. It asked about work: satisfaction, managers, rules and stress. When Hofstede compared the answers, he found that employees from the same country answered in similar ways, and that countries differed from each other in a consistent pattern.</p>
+<p>The key idea was <span class="kt">matched samples</span>. Everyone worked for the same company in similar jobs. So the main remaining difference between the groups was their nationality. Hofstede published the results in <em>Culture's Consequences</em> (1980).</p>
+<p>The research deals with a few basic questions that every society has to answer: how we cope with <strong>inequality</strong>, how we cope with <strong>uncertainty</strong>, and what the relationship is between the <strong>individual and the group</strong>. The first studies produced four dimensions. Two more were added later from other data: long-term orientation from a survey designed by Chinese researchers, and indulgence from the World Values Survey.</p>
+
+<h4>The six dimensions</h4>
+<p>Each country receives a score, usually between 0 and 100, on each <span class="kt">dimension</span>. A few countries score above 100. The scores below come from Hofstede's own data.</p>
+<div class="scroll"><table>
+<tr><th>Dimension</th><th>The question it asks</th><th>Low score</th><th>High score</th><th>Examples (Finland)</th></tr>
+<tr><td>Power distance</td><td>How far do less powerful people accept and expect that power is unequally distributed?</td><td>Flat hierarchies; managers consult staff</td><td>Clear hierarchies; managers decide</td><td>Austria 11, Malaysia 104 (Finland 33)</td></tr>
+<tr><td>Individualism vs collectivism</td><td>Do people see themselves as \"I\" or as part of a \"we\"?</td><td>Loyalty to the group; relationships first</td><td>Independence; the task first</td><td>Guatemala 6, United States 91 (Finland 63)</td></tr>
+<tr><td>Motivation towards achievement and success</td><td>Is society driven by competition and success, or by care and quality of life?</td><td>Consensus, caring, work–life balance</td><td>Competition, achievement, being the best</td><td>Sweden 5, Japan 95 (Finland 26)</td></tr>
+<tr><td>Uncertainty avoidance</td><td>How uncomfortable do people feel with ambiguity and the unknown?</td><td>Comfortable with ambiguity; few rules</td><td>Need for rules, structure and planning</td><td>Singapore 8, Greece 112 (Finland 59)</td></tr>
+<tr><td>Long-term vs short-term orientation</td><td>Does society focus on the future, or on the past and present?</td><td>Tradition; quick results</td><td>Persistence, saving, adapting</td><td>Ghana 4, South Korea 100 (Finland 38)</td></tr>
+<tr><td>Indulgence vs restraint</td><td>How freely do people enjoy life and satisfy their desires?</td><td>Restraint; strict social norms</td><td>Leisure, freedom, optimism</td><td>Pakistan 0, Mexico 97 (Finland 57)</td></tr>
+</table></div>
+<p>The third dimension was originally called <strong>masculinity vs femininity</strong>. You will still meet this name in many books and articles. The organisation that now publishes the scores uses the name <em>motivation towards achievement and success</em>, which describes the idea more clearly.</p>
+
+<h4>What the dimensions look like at work</h4>
+<p><strong>Power distance.</strong> In a low power distance workplace, a junior employee may call the director by her first name and question her plan in a meeting. In a high power distance workplace, the same behaviour could seem disrespectful. Finland's low score fits the flat, informal workplaces that many newcomers notice.</p>
+<p><strong>Individualism.</strong> In an individualist culture, people are expected to look after themselves and their close family, and to speak up for their own views. In a collectivist culture, loyalty to a wider group, such as an extended family or a work team, comes first, and harmony in the group matters more than one person's opinion.</p>
+<p><strong>Achievement and success.</strong> In high-scoring cultures, people tend to admire winners and live in order to work. In low-scoring cultures, people tend to value consensus and quality of life, and work in order to live.</p>
+<p><strong>Uncertainty avoidance.</strong> High scores often go with detailed rules, plans and contracts, and with discomfort when things are unclear. Low scores go with flexibility and tolerance of different ideas.</p>
+<p><strong>Long-term orientation.</strong> High scores go with saving, persistence and adapting traditions to new situations. Low scores go with respect for tradition and a wish for quick results.</p>
+<p><strong>Indulgence.</strong> High scores go with optimism and the importance of free time. Low scores go with stricter norms and the feeling that enjoyment should be controlled.</p>
+
+<h4>How to read a country score</h4>
+<p>The most important point about the scores is this: a country score is an <strong>average</strong>. It describes a country, not a person. A country with a high power distance score still contains many people who prefer flat hierarchies. Applying a country score to one individual is called the <span class="kt">ecological fallacy</span>, and Hofstede himself warned against it.</p>
+<p>The scores are also <strong>relative</strong>. A score of 33 does not mean that Finland has \"33 units\" of power distance. It shows where Finland stands compared with other countries. Comparisons between countries are the most useful way to read the scores.</p>
+
+<h4>Using the scores well</h4>
+<p>Used carefully, the scores can help you prepare. Imagine Mikko, a Finnish project coordinator, who will work with a partner team in Japan. The largest gaps between Finland and Japan are in achievement and success, long-term orientation and uncertainty avoidance. Mikko turns these gaps into questions, not labels: "Will the partners want a detailed plan before we start?" "Will they see this as the start of a long relationship?" "Who makes decisions on their side?" Then he checks his questions with real people and adjusts. In the end, the partners do want a detailed plan, but their small team is informal and decides quickly. The company's culture matters as much as the country scores.</p>
+<p>A related risk is <span class="kt">sophisticated stereotyping</span>: using academic labels as stereotypes (Osland &amp; Bird, 2000). \"She's from a high power distance culture\" sounds scientific, but it is still a stereotype if you apply it to one person.</p>
+
+<h4>Criticism</h4>
+<p>Hofstede's model is one of the most cited in the social sciences, and also one of the most criticised. Critics argue that IBM employees from the 1960s and 1970s cannot represent whole nations, and that the model treats each country as if it had only one culture (McSweeney, 2002). Others add that cultures change, so old data may not describe the present, and that a few survey questions cannot capture something as complex as a culture. Hofstede's defenders reply that the scores correlate with many other measures, such as economic data and later surveys.</p>
+<p>The fair conclusion is that the model is a useful tool for comparing countries and preparing questions, but not a description of the person in front of you.</p>`,
+  critical: "A country score is an average. It cannot tell you how the person in front of you thinks, or what will happen when two people meet. Used as a starting question, it can still help you prepare.",
+  practice: { skill: "Use a country score as a question, not an answer.",
+    task: "Use the comparison chart in this module. Compare Finland with a country you might work with. Find the two largest gaps and turn each one into a question you could ask a colleague from that country.",
+    notice: "When you asked your questions, which answers fitted the scores, and which did not?" },
+  quiz: [
+    { q: "Why could Hofstede link the differences in the IBM data to nationality?", o: ["The survey was designed to measure national culture.", "Each country had the same number of respondents.", "The respondents did similar jobs in one company.", "The respondents represented each country's population."], a: 2, e: "These were matched samples: the same company and similar jobs, so nationality was the main remaining difference. The survey was originally about work, not national culture." },
+    { q: "In a team meeting, a junior employee openly questions the director's plan, and nobody is surprised. Which dimension does this most clearly relate to?", o: ["Individualism", "Uncertainty avoidance", "Power distance", "Indulgence", "Motivation towards achievement and success"], a: 2, e: "Questioning a director openly is typical of a low power distance workplace, where hierarchies are flat." },
+    { q: "A company wants detailed contracts, written procedures and a clear plan before any project starts. Which score does this pattern usually go with?", o: ["Low uncertainty avoidance", "High indulgence", "High uncertainty avoidance", "Low power distance", "High individualism", "Low long-term orientation"], a: 2, e: "High uncertainty avoidance goes with a need for rules, structure and planning." },
+    { q: "Finland scores 33 on power distance. What does this number tell you?", o: ["That Finland has 33 units of power distance", "That every Finnish workplace has a flat hierarchy", "That a third of Finns prefer clear hierarchies", "Where Finland stands compared with other countries"], a: 3, e: "The scores are relative. They are most useful for comparing countries, and they do not describe every workplace or person." },
+    { q: "Mexico scores 97 on indulgence. Before meeting his Mexican colleague Ana, Ville decides she will be optimistic and value her free time. What has Ville done?", o: ["Used the score correctly to describe Ana", "Applied a country average to one person", "Confused indulgence with power distance", "Compared two countries' scores"], a: 1, e: "Ville's idea of indulgence is correct, but a country score is an average. Applying it to one individual is the ecological fallacy." },
+    { q: "Which criticism of Hofstede's model is mentioned in the reading?", o: ["The model describes individuals, not countries.", "The scores correlate with no other measures.", "IBM employees cannot represent whole nations.", "Six dimensions are too many to be useful."], a: 2, e: "Critics argue that IBM employees from decades ago cannot represent whole nations. Defenders reply that the scores do correlate with other measures." }
+  ]
+});
+MODULES.push({
+  id: 4, title: "Hall and Lewis: communication styles",
+  intro: "This module looks at how communication itself differs. It covers Edward T. Hall's high- and low-context communication and his ideas about time, nonverbal communication, Richard D. Lewis's three communication types, how people adjust their speech to each other, and face and politeness.",
+  reading: `<h4>Where is the meaning in a message?</h4>
+<p>Edward T. Hall (1976) asked a simple question: is the meaning of a message in the words, or around them? He described two styles of communication.</p>
+<p>In <span class="kt">low-context communication</span>, most of the meaning is in the explicit words. People say what they mean, and they expect others to do the same. Agreements are written down. If something is unclear, people ask.</p>
+<p>In <span class="kt">high-context communication</span>, much of the meaning lies in the situation, the relationship, the tone of voice, and what is left unsaid. Listeners are expected to read between the lines. Saying everything directly can even seem rude or childish.</p>
+<p>Here is an example. You ask a colleague, \"Can you send the report by Friday?\" and they answer, \"I'll try.\" A low-context listener hears a yes with a small risk. A high-context listener may hear a polite no. Neither listener is wrong. They are using different rules to find the meaning.</p>
+<p>Hall placed whole cultures along this scale. Later researchers, however, found only weak evidence for these country rankings (Kittler, Rygl &amp; Mackinnon, 2011). Context also depends on the situation: close friends in any culture communicate in a high-context way, because they share so much background. The idea is most useful as a way to notice where meaning is, not as a label for a country.</p>
+
+<h4>Time: monochronic and polychronic</h4>
+<p>Hall also described two ways of handling time. In <span class="kt">monochronic time</span>, time is fixed and measured. People do one thing at a time, follow schedules, value punctuality and feel that interruptions waste time. In <span class="kt">polychronic time</span>, time is fluid and adaptable. People do several things at once, plans change, and relationships matter more than the clock.</p>
+<p>Imagine a meeting that starts fifteen minutes late because the manager is talking with a visitor. A monochronic person may feel annoyed: the schedule was broken. A polychronic person may feel this is normal: the conversation with the visitor was important. Once again, the same event has different meanings.</p>
+
+<h4>Nonverbal communication</h4>
+<p>A large part of communication happens without words. <span class="kt">Nonverbal communication</span> includes:</p>
+<ul><li><strong>Gestures and facial expressions.</strong> A thumbs-up means \"good\" in many places, but in some places it is rude. Smiling can show happiness, politeness or embarrassment.</li>
+<li><strong>Eye contact.</strong> In some cultures, looking someone in the eye shows honesty. In others, looking down shows respect, especially towards an older or higher-status person.</li>
+<li><strong>Personal space.</strong> Hall called the study of space <span class="kt">proxemics</span>. People have different ideas of the comfortable distance between speakers, and of who should sit or stand where.</li>
+<li><strong>Touch.</strong> Handshakes, hugs and kisses on the cheek follow different rules in different places and between different people.</li>
+<li><strong>Voice and silence.</strong> Tone, volume, speed and pauses all carry meaning. A pause before answering can show careful thinking, disagreement or uncertainty, depending on the listener.</li>
+<li><strong>Time.</strong> Arriving early, on time or late is also a message.</li></ul>
+<p>Nonverbal signals are hard to notice in yourself, because you learned them early. They are also easy to misread in others, because they feel natural. When a nonverbal signal surprises you, describe what you saw before you decide what it meant.</p>
+
+<h4>Silence</h4>
+<p>Silence deserves special attention in a Finnish context. Finnish researchers have written about \"the silent Finn\" since the 1980s (Lehtonen &amp; Sajavaara, 1985), and later research found that many Finns describe quietness as a natural and respectful way of being, not as a lack of interest (Carbaugh, Berry &amp; Nurmikari-Berry, 2006). A listener who is used to fast turn-taking may hear the same pause as boredom, disagreement or an invitation to speak. Imagine an online meeting where a Finnish student pauses before answering, and a Spanish teammate fills the silence. Afterwards, the teammate thinks the Finn \"didn't seem interested\", and the Finn thinks the teammate \"never lets anyone finish\". The pause was the same; its meaning depended on the listener.</p>
+
+<h4>The Lewis model</h4>
+<p>Richard D. Lewis (1996) described three communication types.</p>
+<div class="scroll"><table>
+<tr><th>Type</th><th>Focus</th><th>Typical behaviour</th><th>Lewis's own description</th></tr>
+<tr><td>Linear-active</td><td>Tasks, facts, plans</td><td>Direct; keeps to the agenda; one thing at a time</td><td>Cool, factual, decisive planners</td></tr>
+<tr><td>Multi-active</td><td>People, relationships, feelings</td><td>Talks a lot; interrupts; flexible; several things at once</td><td>Warm, emotional, talkative, impulsive</td></tr>
+<tr><td>Reactive</td><td>Harmony, listening, respect</td><td>Listens first; accepts silence; avoids confrontation</td><td>Courteous, amiable, accommodating, good listeners</td></tr>
+</table></div>
+<p>Lewis also described how conversations sound. Linear-active speakers take turns: one person speaks, then the other. Multi-active speakers often talk at the same time, and this shows interest, not rudeness. Reactive speakers follow a different rhythm: monologue, pause, reflection, monologue. Silence is part of the conversation, not a gap in it.</p>
+<p>Lewis placed countries on a <strong>triangle</strong>, with multi-active at the top, linear-active at the bottom left and reactive at the bottom right. Most countries sit between two corners. He placed Finland on the line between linear-active and reactive, closer to linear-active. He described Finns as good listeners who are comfortable with silence and expect words to mean what they say.</p>
+
+<h4>Your communication profile</h4>
+<p>The Lewis model is easy to remember, and many people recognise themselves in it. It also invites a question: where would you place yourself? Many people find that their position changes with the situation. You may be linear-active at work, multi-active with friends and reactive with your grandparents. This is a useful reminder that a communication style belongs to situations and relationships as much as to nations.</p>
+
+<h4>Communication accommodation</h4>
+<p>The Lewis model describes the style people bring into a conversation. But what happens when two styles meet? <span class="kt">Communication accommodation theory</span> answers this question (Giles, Coupland &amp; Coupland, 1991). It says that we constantly adjust our speech to the person we are talking to: our speed, our pauses, our turn-taking, our words and even our accent.</p>
+<p>When we move towards the other person's style, this is <span class="kt">convergence</span>. It usually shows that we want to connect with them, or that we want to be understood. When we move away from their style, or keep our own style on purpose, this is <span class="kt">divergence</span>. Divergence can show group membership or keep a social distance.</p>
+<p>Accommodation can also go wrong. If you speak very slowly and loudly to someone who speaks English well, you over-accommodate, and you may sound patronising. If you speak fast and use idioms with a learner of English, you under-accommodate, and the other person may not follow.</p>
+<p>Accommodation also shows why national profiles are only a starting point. The same Finn may take faster turns with Spanish colleagues, pause longer with Japanese colleagues, and sometimes keep a long silence on purpose. Behaviour depends on the partner and the situation, not only on nationality.</p>
+<h4>Face and politeness</h4>
+<p>Why can the same request sound polite to one person and rude to another? Part of the answer is <span class="kt">face</span>: the public self-image that everyone wants to protect (Goffman, 1967). A well-known theory of politeness is built around this idea (Brown &amp; Levinson, 1987).</p>
+<p>The theory describes two kinds of face. <span class="kt">Positive face</span> is our wish to be liked and approved of. <span class="kt">Negative face</span> is our wish to be free and not imposed on. Many everyday acts threaten face. A request imposes on the other person, so it threatens their negative face. Criticism threatens their positive face.</p>
+<p>This is why English speakers often soften requests. Instead of \"Send me the file\", they say \"Could you send me the file?\" or \"Would you mind sending me the file?\" Languages soften in different ways and to different degrees, so a request that sounds normal in one language can sound abrupt when it is translated word for word into English.</p>
+<p><span class="kt">Face-negotiation theory</span> takes the idea of face into conflict (Ting-Toomey, 1988). It says that in a disagreement, people manage several kinds of face at once: their own face, the other person's face and the face of the relationship. Research based on the theory suggests that people from more individualist cultures tend to protect their own face and handle conflict directly, while people from more collectivist cultures tend to protect the other person's face and avoid open confrontation. These are tendencies, not rules. Personality and the situation matter too.</p>
+<h4>Using the models carefully</h4>
+<p>Hall and Lewis give you words for differences that are otherwise hard to describe. But both describe tendencies, not rules. Lewis's model comes from his experience as a consultant and trainer, not from tested research. The more detailed a profile is, the more vivid it becomes, and the easier it is to turn into a stereotype.</p>
+<p>In practice, one strategy helps in almost every case: in international teams, especially when English is everyone's second language, do not rely on hints. Say clearly what you mean, and check what others mean: \"Just to be sure, does that mean Friday is possible?\"</p>`,
+  critical: "Lewis's profiles are based on one trainer's experience, not on tested research. Does his picture of Finns describe you, your family and your friends? Which Finns does it leave out?",
+  practice: { skill: "Help everyone take part in a conversation in English.",
+    task: "In your next group meeting, invite one quiet member by name and give them time to answer, summarise one point to check understanding, and avoid one idiom you would usually use. Also place yourself on the Lewis triangle in this module for three situations.",
+    notice: "Did anyone speak who usually stays quiet? Did your position on the triangle change between situations?" },
+  quiz: [
+    { q: "An email says: \"It might be worth looking at the budget again at some point.\" The writer means that the budget must be fixed this week. Which style is the writer using?", o: ["Low-context", "Monochronic", "High-context", "Linear-active"], a: 2, e: "The real message is left for the reader to find between the lines, which is typical of high-context communication." },
+    { q: "Close friends communicate in a high-context way in any culture. What does this show?", o: ["Context depends on the situation, not only on culture.", "Hall's country rankings are supported by strong evidence.", "Close friends in every culture prefer polychronic time.", "Low-context cultures do not really exist in practice."], a: 0, e: "People who share a lot of background can leave more unsaid. This is why the idea works best for noticing where meaning is, not as a label for a country." },
+    { q: "A meeting starts fifteen minutes late because the manager is talking with a visitor. Who is most likely to see this as normal?", o: ["Someone with a monochronic view of time", "Someone with a polychronic view of time", "A linear-active communicator", "A low-context communicator"], a: 1, e: "In polychronic time, relationships matter more than the clock. A monochronic or linear-active person is more likely to feel the schedule was broken." },
+    { q: "In an online meeting, a Finnish student pauses before answering, and a Spanish teammate starts speaking. Afterwards, the teammate thinks the student was not interested. What best explains this misunderstanding?", o: ["The pause showed the student was not interested.", "The pause meant different things to each listener.", "The teammate was being deliberately rude.", "The pause showed that the student disagreed."], a: 1, e: "A pause can show careful thinking, disagreement or uncertainty. Its meaning depends on the listener." },
+    { q: "Which conversation pattern does Lewis link with reactive speakers?", o: ["One person speaks, then the other", "Several people talk at the same time", "Monologue, pause, reflection, monologue", "Fast turns with frequent interruptions"], a: 2, e: "For reactive speakers, silence is part of the conversation, not a gap in it. Taking turns is linear-active; talking at the same time is multi-active." },
+    { q: "Which statement about the Lewis model is supported by the reading?", o: ["It was tested with a large international survey.", "It places Finland at the reactive corner.", "It is based on Lewis's experience as a trainer.", "It shows that a person's style never changes."], a: 2, e: "Lewis's model comes from his experience as a consultant and trainer, not from tested research. He places Finland between linear-active and reactive, closer to linear-active." }
+  ]
+});
+MODULES.push({
+  id: 5, title: "Cultural adaptation and adjustment",
+  intro: "Moving into a new culture affects how people feel and how well they manage daily life. This module covers culture shock and the U-curve, what research says about adjustment, Berry's acculturation strategies, and Bennett's model of intercultural sensitivity.",
+  reading: `<h4>Adaptation and adjustment</h4>
+<p>The two words are often used as if they meant the same thing, but researchers usually separate them. <span class="kt">Adaptation</span> is the <strong>process</strong>: the changes a person goes through over time in a new cultural environment. <span class="kt">Adjustment</span> is the <strong>result</strong> at a given moment: how well the person feels and how well they manage. You can ask how someone's adjustment is today, and how their adaptation has developed over the year.</p>
+<p>Adaptation concerns everyone who meets a new culture: exchange and degree students, people who move for work, migrants and refugees, and also people who return home after a long time abroad.</p>
+
+<h4>Culture shock</h4>
+<p><span class="kt">Culture shock</span> is the anxiety people feel when they lose the familiar signs of everyday life: how to greet people, how to shop, when to speak, what people expect (Oberg, 1960). Nothing is wrong, but nothing works automatically either. Common signs of culture shock are tiredness, irritation, homesickness, sleeping problems and the feeling that everything takes too much effort.</p>
+<p>Culture shock is not a disease and not a weakness. It is a normal response to a big change, and it usually eases as people learn the new rules.</p>
+
+<h4>The U-curve and the W-curve</h4>
+<p>The best-known picture of adaptation is the <span class="kt">U-curve</span>, first described in a study of Norwegian scholars in the United States (Lysgaard, 1955). Combined with the stages of culture shock, it is usually taught like this:</p>
+<ol><li><strong>Honeymoon:</strong> excitement and curiosity. Everything is new and interesting.</li>
+<li><strong>Crisis:</strong> frustration, homesickness and irritation with the new culture.</li>
+<li><strong>Recovery:</strong> learning the language and the unwritten rules. Problems feel smaller.</li>
+<li><strong>Adjustment:</strong> functioning comfortably in the new culture.</li></ol>
+<p>A later version adds a second dip after people return home (Gullahorn &amp; Gullahorn, 1963). This <span class="kt">reverse culture shock</span> turns the U into a <span class="kt">W-curve</span>. Many returning students say that coming home was harder than leaving, because they did not expect it. Home has changed, they have changed, and friends may show little interest in their experiences.</p>
+
+<h4>What research says</h4>
+<p>You will meet the U-curve in textbooks, orientation sessions and training at work, so it is worth knowing. But it is also worth testing, because the evidence for it is weak. A study that followed international students in New Zealand during their first year found that difficulties were usually greatest at the start, not after a honeymoon (Ward et al., 1998). Many people never have a honeymoon at all.</p>
+<p>The same researchers also separate two kinds of adjustment:</p>
+<ul><li><span class="kt">Psychological adjustment</span> is about how you feel: wellbeing, satisfaction, stress.</li>
+<li><span class="kt">Sociocultural adjustment</span> is about what you can do: shopping, studying, using public services, making friends.</li></ul>
+<p>The two do not always move together. A student may manage daily tasks well after two months and still feel lonely. Sociocultural adjustment usually improves steadily as people learn. Psychological adjustment depends more on social support, personality and how the new society receives them.</p>
+
+<h4>Berry's acculturation strategies</h4>
+<p>John Berry (1997) describes <span class="kt">acculturation</span>, the changes that happen when cultures are in continuous contact, with two questions. Do you keep your own culture and identity? And do you seek contact with the new culture? The answers give four strategies:</p>
+<div class="scroll"><table>
+<tr><th></th><th>Seeks contact with the new culture</th><th>Avoids contact with the new culture</th></tr>
+<tr><td><strong>Keeps own culture</strong></td><td>Integration</td><td>Separation</td></tr>
+<tr><td><strong>Lets go of own culture</strong></td><td>Assimilation</td><td>Marginalisation</td></tr>
+</table></div>
+<p>Berry stresses that the strategy is not only the newcomer's choice. A person cannot integrate into a society that does not accept them. Discrimination, closed social networks and the lack of a shared language can push people towards separation. People also use different strategies in different areas of life: integration at work and separation at home, for example.</p>
+
+<h4>Intercultural sensitivity</h4>
+<p>Culture shock describes how people feel in a new environment. <span class="kt">Intercultural sensitivity</span> describes how people experience cultural difference: whether they notice it, how they judge it, and whether they can work with it. It concerns newcomers and locals alike. A Finnish student working with exchange students and an exchange student in Finland are both developing intercultural sensitivity.</p>
+<p>Milton Bennett's <span class="kt">Developmental Model of Intercultural Sensitivity</span> (DMIS, 1986) describes six stages. The first three are <span class="kt">ethnocentric</span>: your own culture is the centre of reality. The last three are <span class="kt">ethnorelative</span>: your culture is one way among many.</p>
+<div class="scroll"><table>
+<tr><th>Stage</th><th>How difference is experienced</th><th>Typical statement</th></tr>
+<tr><td>1. Denial</td><td>Difference is not noticed, or only in vague categories</td><td>\"All big cities are the same.\"</td></tr>
+<tr><td>2. Defence</td><td>Difference is noticed and felt as a threat; one culture is better</td><td>\"Our way is simply more efficient.\"</td></tr>
+<tr><td>3. Minimisation</td><td>Difference is played down; everyone is assumed to share your values</td><td>\"Deep down, we're all the same.\"</td></tr>
+<tr><td>4. Acceptance</td><td>Difference is recognised and respected</td><td>\"They see this differently, and that makes sense.\"</td></tr>
+<tr><td>5. Adaptation</td><td>You can shift perspective and change your behaviour</td><td>\"With this team, I give feedback more gently.\"</td></tr>
+<tr><td>6. Integration</td><td>Several cultural perspectives become part of who you are</td><td>\"I move between my two cultures without noticing.\"</td></tr>
+</table></div>
+<p>Minimisation is easy to mistake for openness. \"We are all human\" sounds generous. But it assumes that your own values are shared by everyone, and it can hide differences that matter, for example in how people give feedback.</p>
+<p>Moving through the stages is not automatic. Research on students abroad suggests that living in another country is not enough. What helps is reflecting on experiences, ideally with support.</p>
+
+<h4>Dealing with challenges</h4>
+<p>One simple reflection tool is <strong>D-I-E</strong>: describe, interpret, evaluate. When something surprises or annoys you, first <strong>describe</strong> what happened, like a camera: \"When a seat became free on the bus, the passenger moved.\" Then <strong>interpret</strong> it in more than one way: maybe they wanted more space, were getting off soon, or wanted the window. Only then <strong>evaluate</strong>: how do you feel about it, and why? Most people jump straight to evaluation (\"How rude!\"). D-I-E slows that down.</p>
+<p>Other things that help: friends from home for emotional support, local contacts for practical help and language practice, routines, and patience with yourself. And if you are the local, remember that you are part of someone else's adaptation. A simple invitation can make a real difference.</p>`,
+  critical: "The U-curve is worth knowing because you will meet it, and worth testing because the evidence for it is thin. If you expect a honeymoon and do not get one, you may think something is wrong with you. The research says difficulties at the start are normal.",
+  practice: { skill: "Describe, interpret, evaluate, in that order.",
+    task: "Once this week, when something surprises or annoys you, write one sentence to describe it, at least two possible interpretations, and only then your evaluation. If you have moved to a new country, city or job, also sketch your own adjustment curve for the first months.",
+    notice: "Did your evaluation change after you listed the interpretations? Does your curve look like a U?" },
+  quiz: [
+    { q: "\"Three months after arriving, how well are you managing?\" Which concept does this question ask about?", o: ["Adaptation", "Adjustment", "Acculturation", "Integration"], a: 1, e: "Adjustment is the result at a given moment. Adaptation is the process of change over time." },
+    { q: "Leena returns to Finland after a year in Canada. She feels restless, and her friends show little interest in her stories. Which concept describes this?", o: ["The honeymoon stage", "Marginalisation", "Reverse culture shock", "Minimisation"], a: 2, e: "Reverse culture shock is the second dip of the W-curve, after people return home." },
+    { q: "What did a study that followed international students in New Zealand find about the U-curve?", o: ["Most students had a honeymoon before a crisis.", "Difficulties were usually greatest at the start.", "Difficulties peaked after about six months.", "Students adjusted without real difficulties."], a: 1, e: "The study did not find the U-shape: difficulties were greatest at the start, and many people never have a honeymoon." },
+    { q: "Tom feels happy and settled in Finland, but still finds it hard to use public services and register for courses. Which statement is correct?", o: ["His sociocultural adjustment is weaker than his psychological adjustment.", "His psychological adjustment is weaker than his sociocultural adjustment.", "Both kinds of adjustment are equally weak."], a: 0, e: "Feeling happy and settled is psychological adjustment. Managing practical tasks is sociocultural adjustment, and that is where Tom struggles." },
+    { q: "Amina keeps her own language and traditions and has little contact with Finnish society, partly because local groups do not include her. Which of Berry's strategies does this describe?", o: ["Integration", "Assimilation", "Separation", "Marginalisation"], a: 2, e: "She keeps her own culture and has little contact with the new one. Berry stresses that this is not only her choice: a person cannot integrate into a society that does not accept them." },
+    { q: "A Finnish student says: \"With this team, I give feedback more gently.\" Which stage of Bennett's DMIS does this show?", o: ["Defence", "Minimisation", "Acceptance", "Adaptation", "Integration"], a: 3, e: "In adaptation, you can shift perspective and change your behaviour. Acceptance means recognising and respecting difference, without necessarily changing what you do." }
+  ]
+});
+MODULES.push({
+  id: 6, title: "Work life cultures",
+  intro: "At work, many cultures meet at once. This module looks at organisational culture through Edgar Schein's three levels, national differences at work through Erin Meyer's eight scales, and practical ways to make international teamwork easier.",
+  reading: `<h4>Many cultures at work</h4>
+<p>When people work together, several cultures meet at the same time:</p>
+<ul><li><strong>National culture:</strong> the values and habits people learned growing up.</li>
+<li><strong>Organisational culture:</strong> the way things are done in this company or institution.</li>
+<li><strong>Professional culture:</strong> the shared habits of a field, such as engineering, nursing or marketing.</li>
+<li><strong>Team culture:</strong> the norms a particular team has developed.</li>
+<li><strong>Personal style:</strong> each person's own personality and experience.</li></ul>
+<p>Before you explain a problem at work with nationality, check the other four. Two engineers from different countries may have more in common with each other than with a marketing colleague from their own country.</p>
+
+<h4>Organisational culture: Schein's three levels</h4>
+<p>Edgar Schein (1985) describes <span class="kt">organisational culture</span> at three levels:</p>
+<ol><li><span class="kt">Artefacts</span> are what you can see: the office layout, the dress code, how meetings run, how people address each other.</li>
+<li><span class="kt">Espoused values</span> are what the organisation says it values, for example in its strategy, website or list of values.</li>
+<li><span class="kt">Basic assumptions</span> are what people take for granted and never say aloud. They are the deepest level and the hardest to change.</li></ol>
+<p>Basic assumptions explain why what people do and what the organisation says do not always match. A company may list \"openness\" as a value, while everyone assumes that you never question the manager in a meeting. Newcomers notice artefacts first, learn the espoused values from documents, and discover the basic assumptions slowly, often by making mistakes.</p>
+<p>Schein's levels look like Hofstede's onion from Module 1: the visible on the outside, the taken-for-granted at the core. A study of twenty organisational units in Denmark and the Netherlands found that organisations differ mainly in their practices, while nations differ mainly in their values (Hofstede et al., 1990). In other words, when you join a company you learn its practices quickly, but your values were formed much earlier.</p>
+
+<h4>National differences at work: Meyer's eight scales</h4>
+<p>Workplace cultures are built from several sources, and one of them is national culture. Erin Meyer (2014) compares cultures on eight workplace scales. Each scale runs between two poles:</p>
+<div class="scroll"><table>
+<tr><th>Scale</th><th>One pole</th><th>Other pole</th></tr>
+<tr><td>Communicating</td><td>Low-context: explicit, simple, clear</td><td>High-context: implicit, layered</td></tr>
+<tr><td>Evaluating</td><td>Direct negative feedback</td><td>Indirect negative feedback</td></tr>
+<tr><td>Persuading</td><td>Principles first, then examples</td><td>Examples first, then principles</td></tr>
+<tr><td>Leading</td><td>Egalitarian: flat, informal</td><td>Hierarchical: clear status</td></tr>
+<tr><td>Deciding</td><td>Consensual: everyone agrees</td><td>Top-down: one person decides</td></tr>
+<tr><td>Trusting</td><td>Task-based: trust through good work</td><td>Relationship-based: trust through personal connection</td></tr>
+<tr><td>Disagreeing</td><td>Open debate is positive</td><td>Avoids open confrontation</td></tr>
+<tr><td>Scheduling</td><td>Linear time: fixed deadlines</td><td>Flexible time: plans adapt</td></tr>
+</table></div>
+<p>Some scales repeat ideas from earlier modules. Communicating is Hall's high and low context. Scheduling is close to his monochronic and polychronic time. Leading is close to Hofstede's power distance.</p>
+
+<h4>Position is relative</h4>
+<p>Meyer's key point is that position on a scale is <span class="kt">relative</span>. What matters is not where one culture stands, but the gap between the people working together. Finnish feedback may feel direct to a Japanese colleague and indirect to a Dutch one. Your style has not changed, only the comparison.</p>
+<p>One reason the same feedback can feel harsh to one person and mild to another lies in small words. Meyer calls them <span class="kt">upgraders</span> and <span class="kt">downgraders</span>. Upgraders make a message stronger: \"absolutely\", \"totally\", \"completely\". Downgraders make it softer: \"kind of\", \"a little\", \"slightly\", \"maybe\". So when a colleague writes, \"This section is a bit unclear,\" is that a small problem or a serious one? It depends on who wrote it and who is reading it. If you are not sure, ask: \"How serious is this?\"</p>
+
+<h4>Trust and relationships</h4>
+<p>The trusting scale often causes surprises. In task-based cultures, people trust you because you deliver good work on time. Relationships can be friendly but are separate from the work. In relationship-based cultures, people trust you because they know you as a person, and that takes time: shared meals, small talk, personal questions. A colleague who wants to talk about family before discussing the project is not wasting time. They are building the trust that makes the project possible.</p>
+
+<h4>Making team norms explicit</h4>
+<p>Different expectations are invisible until they cause problems. The most practical response is to make them <span class="kt">explicit</span>. At the start of a project, an international team can agree, preferably in writing:</p>
+<ul><li>how feedback will be given, and where: in the meeting, in private or in writing;</li>
+<li>how decisions will be made, and when a decision is final;</li>
+<li>what a deadline means, and how fast people should reply to messages;</li>
+<li>which working language the team uses, and how to check understanding.</li></ul>
+<p>This matters even more in virtual teams, where much of the context disappears. You cannot see whether a silent colleague is thinking, busy or annoyed, and written messages carry no tone of voice.</p>
+
+<h4>English as a shared working language</h4>
+<p>In many international teams, nobody speaks English as a first language. Researchers call this <span class="kt">English as a lingua franca</span>: English used as a shared language between people with different first languages. In these situations, native speakers are not always the easiest to understand, because they may speak fast and use idioms. Effective speakers adjust to each other: they slow down, avoid idioms, repeat key points, summarise decisions in writing and check understanding (\"So we agree that…?\"). These are skills anyone can learn, whatever their level of English.</p>
+
+<h4>An example: feedback in a student team</h4>
+<p>Aino leads a project team with members from three countries. Pieter writes in the team chat about Haruka's draft: \"This draft has three serious problems.\" Aino finds the comment clear and useful. Haruka says nothing, and a week later Aino learns that Haruka was upset and almost left the team. Meyer's evaluating scale offers one explanation: the comment may be normal for Pieter and very harsh for Haruka, especially in public. But before blaming national culture, the team should also consider personality, workload and the fact that the feedback was public. The practical solution is the same either way: agree together how and where feedback is given.</p>
+
+<h4>Using Meyer carefully</h4>
+<p>Meyer's book is written for managers and is based on her teaching and consulting experience. Like Lewis's model, it is practical rather than tested research. Use the scales to notice and discuss differences in your team, not to predict how one colleague will behave.</p>`,
+  critical: "\"Direct\" and \"indirect\" have no fixed meaning. They describe a gap between two people, not a fact about one country. Before you blame national culture, check the organisation, the profession and the person.",
+  practice: { skill: "Make team norms explicit.",
+    task: "At the start of your next group project, agree in writing how you will give feedback, how you will decide and how fast you will reply. Use the eight-scale tool in this module to find the biggest gap between you and one team member.",
+    notice: "Did the agreement prevent a misunderstanding later?" },
+  quiz: [
+    { q: "A company's website lists \"openness\" as a core value. In Schein's model, this statement is …", o: ["an artefact", "an espoused value", "a basic assumption", "a national value"], a: 1, e: "Espoused values are what the organisation says it values, for example in its strategy, website or list of values." },
+    { q: "In the same company, everyone takes it for granted that you never question the manager in a meeting. In Schein's model, this is …", o: ["an espoused value", "an artefact", "a basic assumption"], a: 2, e: "Basic assumptions are taken for granted and never said aloud. They explain why what people do and what the organisation says do not always match." },
+    { q: "According to the study of organisational units in Denmark and the Netherlands, what do new employees usually learn quickly?", o: ["The organisation's basic assumptions", "The organisation's values", "The host country's national values", "The organisation's practices"], a: 3, e: "Organisations differ mainly in their practices, which newcomers learn quickly. Values are formed much earlier in life." },
+    { q: "Finnish feedback may feel direct to a Japanese colleague and indirect to a Dutch colleague. What does this show?", o: ["Finnish feedback changes with the listener.", "Positions on Meyer's scales are relative.", "Meyer's scales do not apply to Finland.", "Japanese and Dutch feedback styles are the same."], a: 1, e: "The Finnish style has not changed, only the comparison. What matters is the gap between the people working together." },
+    { q: "A colleague writes: \"This section is a bit unclear.\" You are not sure how serious the problem is. What is the best response?", o: ["Assume it is a small problem.", "Assume it is a serious problem.", "Ask how serious the problem is.", "Ignore it, because \"a bit\" is a downgrader."], a: 2, e: "\"A bit\" is a downgrader, but how strong the message is depends on who wrote it and who reads it. Asking removes the guesswork." },
+    { q: "A new partner wants to talk about family and have lunch together before discussing the project. On Meyer's trusting scale, this suggests …", o: ["task-based trust", "relationship-based trust", "high-context communication", "a polychronic view of time", "consensual decision-making"], a: 1, e: "In relationship-based cultures, people trust you because they know you as a person. The other options belong to different scales." }
+  ]
+});
+
+// Videos: add the YouTube video ID (the part after "v=") to show a player in the module.
+const VIDEOS = {
+  1: [["What is culture?", "1Mv2gHc3-OZ-2QxCeBNbussAUOMe6R_O-"]],
+  2: [["Stereotypes", "1u72yLSBSdt0IDL4LhjxN3xiWJ0PJSENj"], ["Representation and the single story", "187i8Wiyr7BbRfDPFB6rIOrNof7nJDcye"], ["Identity", "1RmV1I2kaS_7PDXgk2dSOVoF68dHhI13u"]],
+  3: [["Hofstede's dimensions", "1B6hJ63PtLRTpJqWMK3vnBuWVAc-NNoLV"]],
+  4: [["High and low context", "1dT8c75uyA3At2LltjjOAYJoN75Ce_bZR"], ["Lewis communication styles", "1zMCX0coZyEnWxD7ImAo9cP_CgnUKTrDf"], ["Communication accommodation", "1J8_4Yh28y8mRkw1Ugclt4e9s3j3TX5Ik"], ["Face and politeness", "1M4q-fp6-Y8GYX3H7Pkj3H4bJhYGfovHv"]],
+  5: [["Culture shock and adaptation", "16YjyfB4ds95jwEp0_P5IGyX44-o7vPe_"], ["Bennett: cultural difference", "14WYbhU02IZyN4EUPoFQjrnD3c9eB8FSz"]],
+  6: [["Workplace cultures", "16CF5RkyCSOKXRqAEeQ5zeyysT9Cct2Qm"]]
+};
+
+const TALKS = {
+  2: [["The danger of a single story", "Chimamanda Ngozi Adichie", "TEDGlobal 2009", "19 min", "chimamanda_ngozi_adichie_the_danger_of_a_single_story"],
+      ["Don't ask where I'm from, ask where I'm a local", "Taiye Selasi", "TEDGlobal 2014", "16 min", "taiye_selasi_don_t_ask_where_i_m_from_ask_where_i_m_a_local"]],
+  3: [["The secret life of social norms", "Michele Gelfand", "TEDxPaloAltoSalon 2018", "18 min", "michele_gelfand_phd_the_secret_life_of_social_norms"]],
+  5: [["Where is home?", "Pico Iyer", "TEDGlobal 2013", "14 min", "pico_iyer_where_is_home"]],
+  6: [["The surprising paradox of intercultural communication", "Helena Merschdorf", "TEDxNelson 2022", "14 min", "helena_merschdorf_the_surprising_paradox_of_intercultural_communication"]]
+};
+
+const TERMS = [
+  ["Acculturation", "The changes in people and groups that happen when cultures are in continuous contact.", "5"],
+  ["Adaptation", "The process of change a person goes through over time in a new cultural environment.", "5"],
+  ["Adjustment", "How well a person feels and manages in a new cultural environment at a given moment.", "5"],
+  ["Artefacts", "In Schein's model, the visible parts of an organisation's culture, such as layout, dress and meeting style.", "6"],
+  ["Ascribed identity", "The identity that other people give you.", "2"],
+  ["Assimilation", "In Berry's model, letting go of your own culture and seeking contact with the new one.", "5"],
+  ["Assumed similarity", "The belief that other people think and act the way you do.", "2"],
+  ["Avowed identity", "The identity you claim for yourself.", "2"],
+  ["Basic assumptions", "In Schein's model, what people in an organisation take for granted without saying it.", "6"],
+  ["Collective programming of the mind", "Hofstede's description of culture: the shared, learned patterns that make members of one group different from another.", "1"],
+  ["Cross-cultural communication", "Research that compares communication in different cultures, each studied separately.", "1"],
+  ["Cultural lens", "An analogy for culture as the glasses through which we see the world.", "1"],
+  ["Culture shock", "Anxiety caused by losing the familiar signs and symbols of everyday life in a new culture.", "5"],
+  ["D-I-E", "A three-step method for reflecting on an incident: describe, interpret, evaluate.", "5"],
+  ["DMIS", "Bennett's Developmental Model of Intercultural Sensitivity, with six stages from denial to integration.", "5"],
+  ["Downgrader", "A word that softens a message, such as \"kind of\", \"a little\" or \"slightly\".", "6"],
+  ["Ecological fallacy", "Applying a group average, such as a country score, to one individual.", "3"],
+  ["English as a lingua franca", "English used as a shared language between people with different first languages.", "6"],
+  ["Espoused values", "In Schein's model, what an organisation says it values.", "6"],
+  ["Ethnocentric", "In Bennett's model, the first three stages, in which your own culture is the centre of reality.", "5"],
+  ["Ethnocentrism", "Judging other groups by the standards of your own.", "2"],
+  ["Ethnorelative", "In Bennett's model, the last three stages, in which your culture is one way among many.", "5"],
+  ["Generalisation", "A careful claim about a tendency in a group that stays open to new evidence.", "2"],
+  ["High-context communication", "Communication in which much of the meaning lies in the situation, the relationship and what is left unsaid.", "4"],
+  ["Iceberg model", "An analogy for culture: a small visible part above the water and a much larger hidden part below.", "1"],
+  ["Identity", "Your sense of who you are, built from the many groups and roles you belong to.", "2"],
+  ["Identity gap", "A mismatch between layers of identity, for example between how you see yourself and how you come across.", "2"],
+  ["Indulgence vs restraint", "Hofstede's dimension about how freely people enjoy life and satisfy their desires.", "3"],
+  ["Individualism vs collectivism", "Hofstede's dimension about whether people see themselves as \"I\" or as part of a \"we\".", "3"],
+  ["Ingroup / outgroup", "A group you belong to, and a group you do not belong to.", "2"],
+  ["Integration (Berry)", "Keeping your own culture while also seeking contact with the new one.", "5"],
+  ["Intercultural communication", "Communication between people from different cultures when they meet and interact.", "1"],
+  ["Intercultural sensitivity", "How people experience cultural difference: whether they notice it, how they judge it and whether they can work with it.", "5"],
+  ["Large culture", "A culture defined by nation or ethnicity.", "1"],
+  ["Linear-active", "In Lewis's model, a communication type focused on tasks, facts and plans.", "4"],
+  ["Long-term orientation", "Hofstede's dimension about whether a society focuses on the future or on the past and present.", "3"],
+  ["Low-context communication", "Communication in which most of the meaning is in the explicit words.", "4"],
+  ["Macroculture", "A large culture shared by many people, such as a nation.", "1"],
+  ["Marginalisation", "In Berry's model, losing contact with both your own culture and the new one.", "5"],
+  ["Matched samples", "Groups chosen to be similar in everything except the variable being studied, such as nationality.", "3"],
+  ["Microculture", "A smaller culture inside a larger one, also called a subculture: a region, generation, profession or hobby group.", "1"],
+  ["Minimisation", "In Bennett's model, the stage in which differences are played down because everyone is assumed to share your values.", "5"],
+  ["Monochronic time", "Handling time as fixed and measured: one thing at a time, schedules and punctuality.", "4"],
+  ["Motivation towards achievement and success", "Hofstede's dimension about competition and success versus care and quality of life; originally called masculinity vs femininity.", "3"],
+  ["Multi-active", "In Lewis's model, a communication type focused on people, relationships and doing several things at once.", "4"],
+  ["Nonverbal communication", "Communication without words: gestures, facial expressions, eye contact, space, touch, voice, silence and time.", "4"],
+  ["Onion model", "Hofstede's model of culture in layers: symbols, heroes and rituals outside, values at the core.", "1"],
+  ["Organisational culture", "The shared ways of doing and thinking in an organisation.", "6"],
+  ["Polychronic time", "Handling time as fluid: several things at once, with relationships more important than the clock.", "4"],
+  ["Power distance", "Hofstede's dimension about how far less powerful people accept that power is unequally distributed.", "3"],
+  ["Practices", "The visible layers of culture: symbols, heroes and rituals.", "1"],
+  ["Prejudice", "A negative attitude towards a group and its members.", "2"],
+  ["Proxemics", "Hall's term for the study of how people use space and distance.", "4"],
+  ["Psychological adjustment", "Wellbeing and satisfaction in a new culture.", "5"],
+  ["Reactive", "In Lewis's model, a communication type focused on listening, harmony and accepting silence.", "4"],
+  ["Reverse culture shock", "Difficulty readjusting to your home culture after living abroad.", "5"],
+  ["Self-awareness", "Knowing your own cultural assumptions and habits.", "1"],
+  ["Separation", "In Berry's model, keeping your own culture and avoiding contact with the new one.", "5"],
+  ["Single story", "Adichie's term for one incomplete story that becomes the only story people know about a group.", "2"],
+  ["Small culture", "A culture formed by any group with shared practices, such as a team, class or workplace.", "1"],
+  ["Sociocultural adjustment", "The ability to handle everyday tasks in a new culture.", "5"],
+  ["Sophisticated stereotyping", "Using academic categories, such as cultural dimensions, as fixed labels for individuals.", "3"],
+  ["Stereotype", "A fixed belief that every member of a group has the same traits.", "2"],
+  ["U-curve", "A model of adjustment as honeymoon, crisis, recovery and adjustment. Research gives it weak support.", "5"],
+  ["Uncertainty avoidance", "Hofstede's dimension about how uncomfortable people feel with ambiguity and the unknown.", "3"],
+  ["Upgrader", "A word that strengthens a message, such as \"absolutely\" or \"totally\".", "6"],
+  ["Values", "The core of a culture: what a group sees as good, right and normal.", "1"],
+  ["W-curve", "The U-curve extended with reverse culture shock after returning home.", "5"]
+].sort((a, b) => a[0].localeCompare(b[0]));
+
+const SOURCES = [
+  "Adichie, C. N. (2009). <em>The danger of a single story</em> [Video]. TED Conferences.",
+  "Allport, G. W. (1954). <em>The nature of prejudice</em>. Addison-Wesley.",
+  "Barna, L. M. (1994). Stumbling blocks in intercultural communication. In L. A. Samovar &amp; R. E. Porter (Eds.), <em>Intercultural communication: A reader</em> (7th ed., pp. 337–346). Wadsworth.",
+  "Bennett, M. J. (1986). A developmental approach to training for intercultural sensitivity. <em>International Journal of Intercultural Relations, 10</em>(2), 179–196.",
+  "Bennett, M. J. (2013). Entry in C. Cortés (Ed.), <em>Multicultural America: A multimedia encyclopedia</em>. Sage.",
+  "Berry, J. W. (1997). Immigration, acculturation, and adaptation. <em>Applied Psychology: An International Review, 46</em>(1), 5–34.",
+  "Brown, P., &amp; Levinson, S. C. (1987). <em>Politeness: Some universals in language usage</em>. Cambridge University Press.",
+  "Carbaugh, D., Berry, M., &amp; Nurmikari-Berry, M. (2006). Coding personhood through cultural terms and practices: Silence and quietude as a Finnish \"natural way of being\". <em>Journal of Language and Social Psychology, 25</em>(3), 203–220.",
+  "Collier, M. J., &amp; Thomas, M. (1988). Cultural identity: An interpretive perspective. In Y. Y. Kim &amp; W. B. Gudykunst (Eds.), <em>Theories in intercultural communication</em> (pp. 99–120). Sage.",
+  "Gelfand, M. (2018). <em>The secret life of social norms</em> [Video]. TEDxPaloAltoSalon.",
+  "Giles, H., Coupland, N., &amp; Coupland, J. (1991). Accommodation theory: Communication, context, and consequence. In H. Giles, J. Coupland &amp; N. Coupland (Eds.), <em>Contexts of accommodation: Developments in applied sociolinguistics</em> (pp. 1–68). Cambridge University Press.",
+  "Goffman, E. (1967). <em>Interaction ritual: Essays on face-to-face behavior</em>. Aldine.",
+  "Gullahorn, J. T., &amp; Gullahorn, J. E. (1963). An extension of the U-curve hypothesis. <em>Journal of Social Issues, 19</em>(3), 33–47.",
+  "Hall, E. T. (1976). <em>Beyond culture</em>. Anchor Books.",
+  "Hecht, M. L. (1993). 2002 – A research odyssey: Toward the development of a communication theory of identity. <em>Communication Monographs, 60</em>(1), 76–82.",
+  "Hofstede, G. (1980). <em>Culture's consequences: International differences in work-related values</em>. Sage.",
+  "Hofstede, G. (2015). <em>Dimension data matrix</em> (Version 2015 12 08) [Data set]. https://geerthofstede.com/research-and-vsm/dimension-data-matrix/",
+  "Hofstede, G., Hofstede, G. J., &amp; Minkov, M. (2010). <em>Cultures and organizations: Software of the mind</em> (3rd ed.). McGraw-Hill.",
+  "Hofstede, G., Neuijen, B., Ohayv, D. D., &amp; Sanders, G. (1990). Measuring organizational cultures: A qualitative and quantitative study across twenty cases. <em>Administrative Science Quarterly, 35</em>(2), 286–316.",
+  "Holliday, A. (1999). Small cultures. <em>Applied Linguistics, 20</em>(2), 237–264.",
+  "Iyer, P. (2013). <em>Where is home?</em> [Video]. TED Conferences.",
+  "Jung, E., &amp; Hecht, M. L. (2004). Elaborating the communication theory of identity: Identity gaps and communication outcomes. <em>Communication Quarterly, 52</em>(3), 265–283.",
+  "Kittler, M. G., Rygl, D., &amp; Mackinnon, A. (2011). Beyond culture or beyond control? Reviewing the use of Hall's high-/low-context concept. <em>International Journal of Cross Cultural Management, 11</em>(1), 63–82.",
+  "Kroeber, A. L., &amp; Kluckhohn, C. (1952). <em>Culture: A critical review of concepts and definitions</em>. Peabody Museum, Harvard University.",
+  "Lehtonen, J., &amp; Sajavaara, K. (1985). The silent Finn. In D. Tannen &amp; M. Saville-Troike (Eds.), <em>Perspectives on silence</em> (pp. 193–201). Ablex.",
+  "Lewis, R. D. (1996). <em>When cultures collide: Managing successfully across cultures</em>. Nicholas Brealey.",
+  "Lippmann, W. (1922). <em>Public opinion</em>. Harcourt, Brace and Company.",
+  "Lysgaard, S. (1955). Adjustment in a foreign society: Norwegian Fulbright grantees visiting the United States. <em>International Social Science Bulletin, 7</em>, 45–51.",
+  "McSweeney, B. (2002). Hofstede's model of national cultural differences and their consequences: A triumph of faith – a failure of analysis. <em>Human Relations, 55</em>(1), 89–118.",
+  "Merschdorf, H. (2022). <em>The surprising paradox of intercultural communication</em> [Video]. TEDxNelson.",
+  "Meyer, E. (2014). <em>The culture map: Breaking through the invisible boundaries of global business</em>. PublicAffairs.",
+  "Oberg, K. (1960). Cultural shock: Adjustment to new cultural environments. <em>Practical Anthropology, 7</em>, 177–182.",
+  "Osland, J. S., &amp; Bird, A. (2000). Beyond sophisticated stereotyping: Cultural sensemaking in context. <em>Academy of Management Executive, 14</em>(1), 65–77.",
+  "Schein, E. H. (1985). <em>Organizational culture and leadership</em>. Jossey-Bass.",
+  "Selasi, T. (2014). <em>Don't ask where I'm from, ask where I'm a local</em> [Video]. TED Conferences.",
+  "Sumner, W. G. (1906). <em>Folkways</em>. Ginn.",
+  "Tajfel, H., &amp; Turner, J. C. (1979). An integrative theory of intergroup conflict. In W. G. Austin &amp; S. Worchel (Eds.), <em>The social psychology of intergroup relations</em> (pp. 33–47). Brooks/Cole.",
+  "Ting-Toomey, S. (1988). Intercultural conflict styles: A face-negotiation theory. In Y. Y. Kim &amp; W. B. Gudykunst (Eds.), <em>Theories in intercultural communication</em> (pp. 213–238). Sage.",
+  "Ward, C., Okura, Y., Kennedy, A., &amp; Kojima, T. (1998). The U-curve on trial: A longitudinal study of psychological and sociocultural adjustment during cross-cultural transition. <em>International Journal of Intercultural Relations, 22</em>(3), 277–291.",
+  "Williams, R. (1976). <em>Keywords: A vocabulary of culture and society</em>. Fontana."
+];
+
+const FIGS = {"1": [{"svg": "<svg viewBox=\"0 0 640 400\" role=\"img\" aria-label=\"Hofstede's onion model of culture\" xmlns=\"http://www.w3.org/2000/svg\"><title>Hofstede's onion model of culture</title><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555555\"/></marker></defs><circle cx=\"210\" cy=\"200\" r=\"180\" fill=\"#e6f7f7\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"200\" r=\"135\" fill=\"#9fd8d8\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"200\" r=\"90\" fill=\"#4fb3b3\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"200\" r=\"45\" fill=\"#069494\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"210\" y=\"48\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">Symbols</text><text x=\"210\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">Heroes</text><text x=\"210\" y=\"138\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">Rituals</text><text x=\"210\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">Values</text><line x1=\"420\" y1=\"40\" x2=\"420\" y2=\"150\" stroke=\"#555555\" stroke-width=\"2\"/><text x=\"432\" y=\"80\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">Practices</text><text x=\"432\" y=\"100\" text-anchor=\"start\" font-size=\"14\" font-weight=\"400\" fill=\"#1a1a1a\">Visible.</text><text x=\"432\" y=\"120\" text-anchor=\"start\" font-size=\"14\" font-weight=\"400\" fill=\"#1a1a1a\">Change quickly.</text><line x1=\"420\" y1=\"170\" x2=\"420\" y2=\"230\" stroke=\"#069494\" stroke-width=\"2\"/><text x=\"432\" y=\"190\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">Values</text><text x=\"432\" y=\"210\" text-anchor=\"start\" font-size=\"14\" font-weight=\"400\" fill=\"#1a1a1a\">Hidden. Change slowly.</text><text x=\"432\" y=\"330\" text-anchor=\"start\" font-size=\"14\" font-weight=\"400\" fill=\"#555555\">Read from the outside in:</text><text x=\"432\" y=\"350\" text-anchor=\"start\" font-size=\"14\" font-weight=\"400\" fill=\"#555555\">what you see first, and</text><text x=\"432\" y=\"370\" text-anchor=\"start\" font-size=\"14\" font-weight=\"400\" fill=\"#555555\">what you understand last.</text></svg>", "cap": "Figure 1. Hofstede's onion model. The outer layers are practices you can see; values sit at the core."}, {"svg": "<svg viewBox=\"0 0 640 410\" role=\"img\" aria-label=\"A person belongs to several cultures at once\" xmlns=\"http://www.w3.org/2000/svg\"><title>A person belongs to several cultures at once</title><circle cx=\"320.0\" cy=\"135.0\" r=\"95\" fill=\"#069494\" fill-opacity=\"0.12\" stroke=\"#069494\" stroke-width=\"2\"/><text x=\"320\" y=\"29\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Nationality</text><circle cx=\"386.6\" cy=\"183.4\" r=\"95\" fill=\"#069494\" fill-opacity=\"0.12\" stroke=\"#069494\" stroke-width=\"2\"/><text x=\"486\" y=\"188\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Family</text><circle cx=\"361.1\" cy=\"261.6\" r=\"95\" fill=\"#069494\" fill-opacity=\"0.12\" stroke=\"#069494\" stroke-width=\"2\"/><text x=\"423\" y=\"356\" text-anchor=\"start\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Degree programme</text><circle cx=\"278.9\" cy=\"261.6\" r=\"95\" fill=\"#069494\" fill-opacity=\"0.12\" stroke=\"#069494\" stroke-width=\"2\"/><text x=\"217\" y=\"356\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Workplace</text><circle cx=\"253.4\" cy=\"183.4\" r=\"95\" fill=\"#069494\" fill-opacity=\"0.12\" stroke=\"#069494\" stroke-width=\"2\"/><text x=\"154\" y=\"188\" text-anchor=\"end\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\" stroke=\"#fff\" stroke-width=\"4\" stroke-linejoin=\"round\" paint-order=\"stroke\">Hobby group</text><rect x=\"288\" y=\"189\" width=\"64\" height=\"32\" fill=\"#069494\"/><text x=\"320\" y=\"210\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">You</text></svg>", "cap": "Figure 2. Large and small cultures overlap. Nationality is one circle among many."}], "2": [{"svg": "<svg viewBox=\"0 0 640 320\" role=\"img\" aria-label=\"How a generalisation and a stereotype respond to a new person\" xmlns=\"http://www.w3.org/2000/svg\"><title>How a generalisation and a stereotype respond to a new person</title><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555555\"/></marker></defs><text x=\"20\" y=\"32\" text-anchor=\"start\" font-size=\"16\" font-weight=\"700\" fill=\"#1a1a1a\">Generalisation</text><rect x=\"20\" y=\"50\" width=\"170\" height=\"44\" fill=\"#e6f7f7\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"105.0\" y=\"77.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"500\" fill=\"#1a1a1a\">A first guess</text><line x1=\"190\" y1=\"72\" x2=\"230\" y2=\"72\" stroke=\"#555555\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><rect x=\"232\" y=\"50\" width=\"176\" height=\"44\" fill=\"#e6f7f7\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"77.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"500\" fill=\"#1a1a1a\">Meet the person</text><line x1=\"408\" y1=\"72\" x2=\"448\" y2=\"72\" stroke=\"#555555\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><rect x=\"450\" y=\"50\" width=\"170\" height=\"44\" fill=\"#069494\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"535.0\" y=\"77.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"500\" fill=\"#fff\">Update the guess</text><path d=\"M535,94 L535,120 L105,120 L105,96\" fill=\"none\" stroke=\"#069494\" stroke-width=\"2\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah)\"/><text x=\"320\" y=\"140\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"400\" fill=\"#555555\">The belief changes with each new person.</text><text x=\"20\" y=\"192\" text-anchor=\"start\" font-size=\"16\" font-weight=\"700\" fill=\"#1a1a1a\">Stereotype</text><rect x=\"20\" y=\"210\" width=\"170\" height=\"44\" fill=\"#fee2e2\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"105.0\" y=\"237.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"500\" fill=\"#1a1a1a\">A fixed belief</text><line x1=\"190\" y1=\"232\" x2=\"230\" y2=\"232\" stroke=\"#555555\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><rect x=\"232\" y=\"210\" width=\"176\" height=\"44\" fill=\"#fee2e2\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"320.0\" y=\"237.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"500\" fill=\"#1a1a1a\">Meet the person</text><line x1=\"408\" y1=\"232\" x2=\"448\" y2=\"232\" stroke=\"#555555\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><rect x=\"450\" y=\"210\" width=\"170\" height=\"44\" fill=\"#fee2e2\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"535.0\" y=\"237.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"500\" fill=\"#1a1a1a\">Ignore what doesn't fit</text><path d=\"M535,254 L535,280 L105,280 L105,256\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><text x=\"320\" y=\"300\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"400\" fill=\"#555555\">The belief returns unchanged.</text></svg>", "cap": "Figure 3. A generalisation learns from each person. A stereotype filters people out."}, {"svg": "<svg viewBox=\"0 0 640 320\" role=\"img\" aria-label=\"Avowed and ascribed identity overlap\" xmlns=\"http://www.w3.org/2000/svg\"><title>Avowed and ascribed identity overlap</title><circle cx=\"250\" cy=\"170\" r=\"130\" fill=\"#069494\" fill-opacity=\"0.15\" stroke=\"#069494\" stroke-width=\"2.5\"/><circle cx=\"390\" cy=\"170\" r=\"130\" fill=\"#555555\" fill-opacity=\"0.10\" stroke=\"#555555\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><text x=\"195\" y=\"95\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#069494\">Avowed</text><text x=\"195\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#069494\">how I see myself</text><text x=\"462\" y=\"95\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#555555\">Ascribed</text><text x=\"462\" y=\"115\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#555555\">how others see me</text><text x=\"320\" y=\"160\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">Match</text><text x=\"320\" y=\"180\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#1a1a1a\">I feel</text><text x=\"320\" y=\"196\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#1a1a1a\">understood</text><text x=\"180\" y=\"200\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1a1a1a\">Gap:</text><text x=\"180\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#1a1a1a\">\"They don't</text><text x=\"180\" y=\"234\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#1a1a1a\">see me.\"</text><text x=\"460\" y=\"200\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1a1a1a\">Gap:</text><text x=\"460\" y=\"218\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#1a1a1a\">\"That's not</text><text x=\"460\" y=\"234\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#1a1a1a\">who I am.\"</text></svg>", "cap": "Figure 4. Avowed and ascribed identity. Where the two overlap, people feel understood. Where they do not, misunderstanding and frustration begin."}], "3": [{"widget": "hofstede", "cap": "Figure 5. Hofstede scores for up to five countries. Data: Hofstede, Hofstede and Minkov (2010), dimension data matrix, version 2015 12 08, geerthofstede.com. Long-term orientation uses the World Values Survey scores."}], "4": [{"widget": "lewis", "cap": "Figure 6. The Lewis model, simplified. The open circle shows roughly where Lewis places Finland."}], "5": [{"widget": "ucurve", "cap": "Figure 7. The traditional U-curve of adjustment (Lysgaard, 1955), with stages based on Oberg (1960). Research has found weak support for this shape; see Ward and colleagues (1998) in the reading."}, {"svg": "<svg viewBox=\"0 0 640 410\" role=\"img\" aria-label=\"Berry's four acculturation strategies on two axes\" xmlns=\"http://www.w3.org/2000/svg\"><title>Berry's four acculturation strategies on two axes</title><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555555\"/></marker></defs><rect x=\"150\" y=\"40\" width=\"220\" height=\"160\" fill=\"#e6f7f7\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"260.0\" y=\"125.0\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1a1a1a\">Separation</text><rect x=\"370\" y=\"40\" width=\"220\" height=\"160\" fill=\"#069494\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"480.0\" y=\"125.0\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\">Integration</text><rect x=\"150\" y=\"200\" width=\"220\" height=\"160\" fill=\"#e6f7f7\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"260.0\" y=\"285.0\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1a1a1a\">Marginalisation</text><rect x=\"370\" y=\"200\" width=\"220\" height=\"160\" fill=\"#e6f7f7\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"480.0\" y=\"285.0\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1a1a1a\">Assimilation</text><line x1=\"150\" y1=\"372\" x2=\"610\" y2=\"372\" stroke=\"#555555\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><text x=\"370\" y=\"396\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#555555\">Seeks contact with the new culture</text><line x1=\"138\" y1=\"360\" x2=\"138\" y2=\"20\" stroke=\"#555555\" stroke-width=\"1.5\" marker-end=\"url(#ah)\"/><text x=\"120\" y=\"200\" text-anchor=\"middle\" font-size=\"13\" fill=\"#555555\" transform=\"rotate(-90 120 200)\">Keeps own culture</text></svg>", "cap": "Figure 8. Berry's acculturation strategies. Two questions, four answers. The host society also limits which strategies are open."}, {"svg": "<svg viewBox=\"0 0 640 190\" role=\"img\" aria-label=\"The six stages of Bennett's DMIS\" xmlns=\"http://www.w3.org/2000/svg\"><title>The six stages of Bennett's DMIS</title><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#555555\"/></marker></defs><rect x=\"12\" y=\"70\" width=\"96\" height=\"56\" fill=\"#e6f7f7\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"60.0\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">1</text><text x=\"60.0\" y=\"113\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"500\" fill=\"#1a1a1a\">Denial</text><rect x=\"116\" y=\"70\" width=\"96\" height=\"56\" fill=\"#e6f7f7\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"164.0\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">2</text><text x=\"164.0\" y=\"113\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"500\" fill=\"#1a1a1a\">Defence</text><rect x=\"220\" y=\"70\" width=\"96\" height=\"56\" fill=\"#e6f7f7\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"268.0\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">3</text><text x=\"268.0\" y=\"113\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"500\" fill=\"#1a1a1a\">Minimisation</text><rect x=\"324\" y=\"70\" width=\"96\" height=\"56\" fill=\"#069494\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"372.0\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">4</text><text x=\"372.0\" y=\"113\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"500\" fill=\"#fff\">Acceptance</text><rect x=\"428\" y=\"70\" width=\"96\" height=\"56\" fill=\"#069494\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"476.0\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">5</text><text x=\"476.0\" y=\"113\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"500\" fill=\"#fff\">Adaptation</text><rect x=\"532\" y=\"70\" width=\"96\" height=\"56\" fill=\"#069494\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"580.0\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#fff\">6</text><text x=\"580.0\" y=\"113\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"500\" fill=\"#fff\">Integration</text><path d=\"M12,60 L12,48 L316,48 L316,60\" fill=\"none\" stroke=\"#555555\" stroke-width=\"1.5\"/><text x=\"164.0\" y=\"38\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1a1a1a\">Ethnocentric: my culture is the centre</text><path d=\"M324,60 L324,48 L628,48 L628,60\" fill=\"none\" stroke=\"#069494\" stroke-width=\"1.5\"/><text x=\"476.0\" y=\"38\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#069494\">Ethnorelative: one way among many</text><line x1=\"12\" y1=\"150\" x2=\"628\" y2=\"150\" stroke=\"#555555\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><text x=\"320\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"#555555\">Development needs contact and reflection, not contact alone</text></svg>", "cap": "Figure 9. Bennett's Developmental Model of Intercultural Sensitivity: three ethnocentric and three ethnorelative stages."}], "6": [{"svg": "<svg viewBox=\"0 0 640 380\" role=\"img\" aria-label=\"Schein's three levels of organisational culture as an iceberg\" xmlns=\"http://www.w3.org/2000/svg\"><title>Schein's three levels of organisational culture as an iceberg</title><rect x=\"0\" y=\"120\" width=\"640\" height=\"260\" fill=\"#e6f7f7\"/><line x1=\"0\" y1=\"120\" x2=\"640\" y2=\"120\" stroke=\"#069494\" stroke-width=\"2\"/><polygon points=\"150,40 230,30 290,120 130,120\" fill=\"#fff\" stroke=\"#069494\" stroke-width=\"2\"/><polygon points=\"130,120 290,120 370,250 320,350 120,350 60,240\" fill=\"#9fd8d8\" stroke=\"#069494\" stroke-width=\"2\"/><text x=\"210\" y=\"95\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">Artefacts</text><text x=\"215\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">Espoused values</text><text x=\"215\" y=\"280\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1a1a1a\">Basic assumptions</text><text x=\"400\" y=\"80\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"#1a1a1a\">What you see:</text><text x=\"400\" y=\"98\" text-anchor=\"start\" font-size=\"13\" font-weight=\"400\" fill=\"#555555\">layout, dress, meetings</text><text x=\"400\" y=\"165\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"#1a1a1a\">What the organisation says:</text><text x=\"400\" y=\"183\" text-anchor=\"start\" font-size=\"13\" font-weight=\"400\" fill=\"#555555\">strategy, mission, rules</text><text x=\"400\" y=\"275\" text-anchor=\"start\" font-size=\"13\" font-weight=\"700\" fill=\"#1a1a1a\">What people take for granted</text><text x=\"400\" y=\"293\" text-anchor=\"start\" font-size=\"13\" font-weight=\"400\" fill=\"#555555\">and never say</text><text x=\"560\" y=\"112\" text-anchor=\"start\" font-size=\"12\" font-weight=\"700\" fill=\"#069494\">Waterline</text></svg>", "cap": "Figure 10. Schein's three levels. Most of an organisation's culture sits below the waterline."}, {"widget": "meyer", "cap": "Figure 11. Erin Meyer's eight scales (Meyer, 2014). Position is relative: the gap between two people matters more than where either one stands."}]};
+const HOFSTEDE = [["Albania", "c", null, null, null, null, 61, 15], ["Algeria", "c", null, null, null, null, 26, 32], ["Andorra", "c", null, null, null, null, null, 65], ["Arab countries (region)", "g", 80, 38, 53, 68, 23, 34], ["Argentina", "c", 49, 46, 56, 86, 20, 62], ["Armenia", "c", null, null, null, null, 61, null], ["Australia", "c", 38, 90, 61, 51, 21, 71], ["Austria", "c", 11, 55, 79, 70, 60, 63], ["Azerbaijan", "c", null, null, null, null, 61, 22], ["Bangladesh", "c", 80, 20, 55, 60, 47, 20], ["Belarus", "c", null, null, null, null, 81, 15], ["Belgium", "c", 65, 75, 54, 94, 82, 57], ["Belgium, Dutch-speaking", "g", 61, 78, 43, 97, null, null], ["Belgium, French-speaking", "g", 67, 72, 60, 93, null, null], ["Bosnia and Herzegovina", "c", null, null, null, null, 70, 44], ["Brazil", "c", 69, 38, 49, 76, 44, 59], ["Bulgaria", "c", 70, 30, 40, 85, 69, 16], ["Burkina Faso", "c", null, null, null, null, 27, 18], ["Canada", "c", 39, 80, 52, 48, 36, 68], ["Canada, French-speaking", "g", 54, 73, 45, 60, null, null], ["Chile", "c", 63, 23, 28, 86, 31, 68], ["China", "c", 80, 20, 66, 30, 87, 24], ["Colombia", "c", 67, 13, 64, 80, 13, 83], ["Costa Rica", "c", 35, 15, 21, 86, null, null], ["Croatia", "c", 73, 33, 40, 80, 58, 33], ["Cyprus", "c", null, null, null, null, null, 70], ["Czech Republic", "c", 57, 58, 57, 74, 70, 29], ["Denmark", "c", 18, 74, 16, 23, 35, 70], ["Dominican Republic", "c", null, null, null, null, 13, 54], ["East Africa (region)", "g", 64, 27, 41, 52, 32, 40], ["Ecuador", "c", 78, 8, 63, 67, null, null], ["Egypt", "c", null, null, null, null, 7, 4], ["El Salvador", "c", 66, 19, 40, 94, 20, 89], ["Estonia", "c", 40, 60, 30, 60, 82, 16], ["Ethiopia", "c", null, null, null, null, null, 46], ["Finland", "c", 33, 63, 26, 59, 38, 57], ["France", "c", 68, 71, 43, 86, 63, 48], ["Georgia", "c", null, null, null, null, 38, 32], ["Germany", "c", 35, 67, 66, 65, 83, 40], ["Germany, East", "g", null, null, null, null, 78, 34], ["Ghana", "c", null, null, null, null, 4, 72], ["Great Britain", "c", 35, 89, 66, 35, 51, 69], ["Greece", "c", 60, 35, 57, 112, 45, 50], ["Guatemala", "c", 95, 6, 37, 101, null, null], ["Hong Kong", "c", 68, 25, 57, 29, 61, 17], ["Hungary", "c", 46, 80, 88, 82, 58, 31], ["Iceland", "c", null, null, null, null, 28, 67], ["India", "c", 77, 48, 56, 40, 51, 26], ["Indonesia", "c", 78, 14, 46, 48, 62, 38], ["Iran", "c", 58, 41, 43, 59, 14, 40], ["Iraq", "c", null, null, null, null, 25, 17], ["Ireland", "c", 28, 70, 68, 35, 24, 65], ["Israel", "c", 13, 54, 47, 81, 38, null], ["Italy", "c", 50, 76, 70, 75, 61, 30], ["Jamaica", "c", 45, 39, 68, 13, null, null], ["Japan", "c", 54, 46, 95, 92, 88, 42], ["Jordan", "c", null, null, null, null, 16, 43], ["Kyrgyzstan", "c", null, null, null, null, 66, 39], ["Latvia", "c", 44, 70, 9, 63, 69, 13], ["Lithuania", "c", 42, 60, 19, 65, 82, 16], ["Luxembourg", "c", 40, 60, 50, 70, 64, 56], ["Malaysia", "c", 104, 26, 50, 36, 41, 57], ["Mali", "c", null, null, null, null, 20, 43], ["Malta", "c", 56, 59, 47, 96, 47, 66], ["Mexico", "c", 81, 30, 69, 82, 24, 97], ["Moldova", "c", null, null, null, null, 71, 19], ["Montenegro", "c", null, null, null, null, 75, 20], ["Morocco", "c", 70, 46, 53, 68, 14, 25], ["Netherlands", "c", 38, 80, 14, 53, 67, 68], ["New Zealand", "c", 22, 79, 58, 49, 33, 75], ["Nigeria", "c", null, null, null, null, 13, 84], ["North Macedonia", "c", null, null, null, null, 62, 35], ["Norway", "c", 31, 69, 8, 50, 35, 55], ["Pakistan", "c", 55, 14, 50, 70, 50, 0], ["Panama", "c", 95, 11, 44, 86, null, null], ["Peru", "c", 64, 16, 42, 87, 25, 46], ["Philippines", "c", 94, 32, 64, 44, 27, 42], ["Poland", "c", 68, 60, 64, 93, 38, 29], ["Portugal", "c", 63, 27, 31, 104, 28, 33], ["Puerto Rico", "c", null, null, null, null, 0, 90], ["Romania", "c", 90, 30, 42, 90, 52, 20], ["Russia", "c", 93, 39, 36, 95, 81, 20], ["Rwanda", "c", null, null, null, null, 18, 37], ["Saudi Arabia", "c", null, null, null, null, 36, 52], ["Serbia", "c", 86, 25, 43, 92, 52, 28], ["Singapore", "c", 74, 20, 48, 8, 72, 46], ["Slovakia", "c", 104, 52, 110, 51, 77, 28], ["Slovenia", "c", 71, 27, 19, 88, 49, 48], ["South Africa", "c", null, null, null, null, 34, 63], ["South Africa, white respondents", "g", 49, 65, 63, 49, null, null], ["South Korea", "c", 60, 18, 39, 85, 100, 29], ["Spain", "c", 57, 51, 42, 86, 48, 44], ["Suriname", "c", 85, 47, 37, 92, null, null], ["Sweden", "c", 31, 71, 5, 29, 53, 78], ["Switzerland", "c", 34, 68, 70, 58, 74, 66], ["Switzerland, French-speaking", "g", 70, 64, 58, 70, null, null], ["Switzerland, German-speaking", "g", 26, 69, 72, 56, null, null], ["Taiwan", "c", 58, 17, 45, 69, 93, 49], ["Tanzania", "c", null, null, null, null, 34, 38], ["Thailand", "c", 64, 20, 34, 64, 32, 45], ["Trinidad and Tobago", "c", 47, 16, 58, 55, 13, 80], ["Turkey", "c", 66, 37, 45, 85, 46, 49], ["Uganda", "c", null, null, null, null, 24, 52], ["Ukraine", "c", null, null, null, null, 86, 14], ["United States", "c", 40, 91, 62, 46, 26, 68], ["Uruguay", "c", 61, 36, 38, 100, 26, 53], ["Venezuela", "c", 81, 12, 73, 76, 16, 100], ["Vietnam", "c", 70, 20, 40, 30, 57, 35], ["West Africa (region)", "g", 77, 20, 46, 54, 9, 78], ["Zambia", "c", null, null, null, null, 30, 42], ["Zimbabwe", "c", null, null, null, null, 15, 28]];
+// ---------- Interactive figures ----------
+const C = { teal: "#069494", tealL: "#e6f7f7", grey: "#555555", black: "#1a1a1a", red: "#dc2626", green: "#057a55" };
+const svgPoint = (svg, evt) => { const p = svg.createSVGPoint(); p.x = evt.clientX; p.y = evt.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || "middle"}" font-size="${o.s || 14}" font-weight="${o.w || 400}" fill="${o.f || C.black}"${o.h ? ' stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"' : ""}>${s}</text>`;
+const ARROW = `<defs><marker id="wah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C.grey}"/></marker></defs>`;
+
+// Normal CDF (Abramowitz and Stegun 7.1.26)
+function phi(x) {
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(x * x) / 2);
+  return x >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+}
+
+const WIDGETS = {
+
+  // Module 3: ecological fallacy
+  lewis(root) {
+    const ctx = [["seminar", "In a seminar"], ["chat", "In a group chat"], ["interview", "At a job interview"]];
+    const col = { seminar: C.teal, chat: C.black, interview: "#c27803" };
+    const P = { M: [320, 70], L: [110, 380], R: [530, 380] };
+    const pos = {}; let cur = "seminar";
+    root.innerHTML = `<h3>Try it: place yourself</h3>
+      <p>Choose a situation. Then click or tap inside the triangle where you think you are in that situation.</p>
+      <div class="pick" id="lw-pick">${ctx.map(c => `<button data-c="${c[0]}">${c[1]}</button>`).join("")}<button data-clear="1">Clear</button></div>
+      <div class="scroll"><svg id="lw-svg" viewBox="0 0 640 440" role="img" aria-label="Lewis triangle. Click inside to place yourself." style="cursor:crosshair"></svg></div>
+      <div class="readout" id="lw-out" aria-live="polite"></div>`;
+    const svg = root.querySelector("#lw-svg");
+    const bary = (x, y) => {
+      const [x1, y1] = P.R, [x2, y2] = P.L, [x3, y3] = P.M, d = (y2 - y3) * (x1 - x3) + (x3 - x2) * (y1 - y3);
+      const r = ((y2 - y3) * (x - x3) + (x3 - x2) * (y - y3)) / d, l = ((y3 - y1) * (x - x3) + (x1 - x3) * (y - y3)) / d;
+      return { r, l, m: 1 - r - l };
+    };
+    const draw = () => {
+      let s = `<polygon points="${P.R} ${P.L} ${P.M}" fill="${C.tealL}" stroke="${C.teal}" stroke-width="2"/>`;
+      s += T(320, 40, "Multi-active", { w: 700 }) + T(320, 58, "people, several things at once", { f: C.grey, s: 12 });
+      s += T(110, 405, "Linear-active", { w: 700 }) + T(110, 423, "tasks, facts, one thing at a time", { f: C.grey, s: 12 });
+      s += T(530, 405, "Reactive", { w: 700 }) + T(530, 423, "listens first, accepts silence", { f: C.grey, s: 12 });
+      s += `<circle cx="268" cy="380" r="7" fill="#fff" stroke="${C.grey}" stroke-width="2.5"/>` + T(268, 402, "Finland (Lewis)", { f: C.grey, s: 12, w: 700, h: true });
+      ctx.forEach(([k, label]) => { if (pos[k]) { const [x, y] = pos[k]; s += `<circle cx="${x}" cy="${y}" r="9" fill="${col[k]}"/>` + T(x + 14, y + 5, label, { a: "start", w: 700, f: col[k], s: 13, h: true }); } });
+      svg.innerHTML = s;
+      root.querySelectorAll("[data-c]").forEach(b => b.classList.toggle("active", b.dataset.c === cur));
+      const rows = ctx.filter(([k]) => pos[k]).map(([k, label]) => {
+        const w = bary(...pos[k]), pc = v => Math.round(100 * Math.max(0, v)), r = pc(w.r), l = pc(w.l), m = 100 - r - l;
+        return `<li><strong style="color:${col[k]}">${label}:</strong> reactive ${r}%, linear-active ${l}%, multi-active ${m}%</li>`;
+      });
+      root.querySelector("#lw-out").innerHTML = rows.length
+        ? `<ul>${rows.join("")}</ul><p class="meta">The percentages describe where you clicked in the triangle. They are not a measurement.</p>`
+        : "No positions yet.";
+    };
+    svg.addEventListener("click", e => {
+      const p = svgPoint(svg, e), w = bary(p.x, p.y);
+      if (w.r < 0 || w.l < 0 || w.m < 0) return;
+      pos[cur] = [Math.round(p.x), Math.round(p.y)];
+      const i = ctx.findIndex(c => c[0] === cur); cur = ctx[(i + 1) % ctx.length][0];
+      draw();
+    });
+    root.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.c; draw(); }));
+    root.querySelector("[data-clear]").addEventListener("click", () => { Object.keys(pos).forEach(k => delete pos[k]); cur = "seminar"; draw(); });
+    draw();
+  },
+
+  // Module 5: sort statements into DMIS stages
+  dmis(root) {
+    const stages = ["Denial", "Defence", "Minimisation", "Acceptance", "Adaptation", "Integration"];
+    const items = [
+      ["All big cities are the same: traffic, shops and the same cafés.", 0, "The speaker does not notice cultural difference at all."],
+      ["Our way of doing things is simply more efficient. They should adapt to us.", 1, "Difference is noticed and one culture is ranked above the other."],
+      ["Living abroad has shown me how much better everything works back home.", 1, "Difference is noticed and judged: home is better."],
+      ["Deep down, we all want the same things, so culture doesn't really matter.", 2, "Difference is played down by assuming everyone shares the speaker's values."],
+      ["If everyone just acts professionally, cultural differences don't matter at work.", 2, "\"Professional\" is treated as universal, so difference is played down."],
+      ["In their context, waiting a long time before answering makes sense, even if it feels strange to me.", 3, "Difference is recognised and respected, but behaviour has not changed yet."],
+      ["With my Japanese colleagues, I pause longer before I reply.", 4, "The speaker changes their own behaviour to fit the other context."],
+      ["I move between my Finnish and Spanish ways of thinking without noticing.", 5, "Several cultural perspectives have become part of the speaker's identity."]
+    ];
+    let order, i, score, answered;
+    root.innerHTML = `<h3>Try it: sort the statements</h3>
+      <p>Read each statement. Choose the stage of the DMIS it shows.</p>
+      <p class="meta" id="dm-prog"></p>
+      <p class="statement" id="dm-q"></p>
+      <div class="stages" id="dm-btns">${stages.map((s, k) => `<button data-s="${k}">${k + 1}. ${s}</button>`).join("")}</div>
+      <div class="fb" id="dm-fb" aria-live="polite"></div>
+      <p><button class="btn" id="dm-next">Next statement</button></p>`;
+    const show = () => {
+      answered = false;
+      root.querySelector("#dm-prog").textContent = `Statement ${i + 1} of ${order.length} · Score ${score}`;
+      root.querySelector("#dm-q").textContent = "\u201C" + order[i][0] + "\u201D";
+      root.querySelector("#dm-fb").className = "fb"; root.querySelector("#dm-fb").innerHTML = "";
+      root.querySelectorAll("[data-s]").forEach(b => { b.disabled = false; b.className = ""; });
+      root.querySelector("#dm-next").style.display = "none";
+    };
+    const start = () => { order = shuffle(items); i = 0; score = 0; show(); };
+    root.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => {
+      if (answered) return; answered = true;
+      const [, ans, why] = order[i], pick = +b.dataset.s, ok = pick === ans;
+      if (ok) score++;
+      root.querySelectorAll("[data-s]").forEach(x => { x.disabled = true; if (+x.dataset.s === ans) x.className = "right"; else if (x === b) x.className = "wrong"; });
+      const fb = root.querySelector("#dm-fb");
+      fb.className = "fb " + (ok ? "ok" : "no");
+      fb.innerHTML = (ok ? "<strong>Correct.</strong> " : `<strong>Not quite.</strong> This is ${stages[ans].toLowerCase()}. `) + why;
+      const next = root.querySelector("#dm-next");
+      next.style.display = "inline-block";
+      next.textContent = i === order.length - 1 ? "See your score" : "Next statement";
+      root.querySelector("#dm-prog").textContent = `Statement ${i + 1} of ${order.length} · Score ${score}`;
+    }));
+    root.querySelector("#dm-next").addEventListener("click", () => {
+      if (i < order.length - 1) { i++; show(); return; }
+      root.querySelector("#dm-q").textContent = `You placed ${score} of ${order.length} statements correctly.`;
+      root.querySelector("#dm-fb").className = "fb"; root.querySelectorAll("[data-s]").forEach(b => b.disabled = true);
+      root.querySelector("#dm-prog").textContent = "Finished";
+      const next = root.querySelector("#dm-next"); next.textContent = "Start again"; next.onclick = () => { next.onclick = null; start(); };
+    });
+    start();
+  },
+
+  // Module 6: draw your own adjustment curve
+  meyer(root) {
+    const SC = [
+      ["Communicating", "Low-context: explicit, simple, clear", "High-context: implicit, layered", "Agree to summarise decisions and next steps in writing."],
+      ["Evaluating", "Direct negative feedback", "Indirect negative feedback", "Agree how and where feedback is given. When unsure, ask: \u201CHow serious is this?\u201D"],
+      ["Persuading", "Principles first, then examples", "Examples first, then principles", "Give both: the main principle and a concrete example."],
+      ["Leading", "Egalitarian: flat, informal", "Hierarchical: clear status", "Clarify roles, who can decide what, and how people address each other."],
+      ["Deciding", "Consensual: everyone agrees", "Top-down: one person decides", "Agree how decisions are made, who owns them and when a decision is final."],
+      ["Trusting", "Task-based: trust through good work", "Relationship-based: trust through personal connection", "Make time for the relationship as well as the task."],
+      ["Disagreeing", "Open debate is positive", "Avoids open confrontation", "Agree how to disagree: in the meeting, in private or in writing."],
+      ["Scheduling", "Linear time: fixed deadlines", "Flexible time: plans adapt", "Agree what a deadline means and how strict it is."]
+    ];
+    const you = SC.map(() => 50), col = SC.map(() => 50);
+    root.innerHTML = `<h3>Try it: compare yourself and a colleague on Meyer's eight scales</h3>
+      <p>Use the sliders to place yourself and a colleague, real or imagined, on each scale. The chart shows where the biggest gaps are.</p>
+      <div class="hf-chips"><span class="chip"><span class="sw" style="background:${C.teal}"></span>You</span><span class="chip"><span class="sw" style="background:#c27803"></span>Colleague</span></div>
+      <div class="scroll"><svg id="my-svg" viewBox="0 0 680 470" role="img" aria-label="Meyer's eight scales with your position and a colleague's position"></svg></div>
+      <div class="my8" id="my-ctl">${SC.map((s, i) => `<div class="my8-row"><span class="my8-name">${s[0]}</span>
+        <label>You <input type="range" min="0" max="100" value="50" data-who="y" data-i="${i}" aria-label="${s[0]}: your position"></label>
+        <label>Colleague <input type="range" min="0" max="100" value="50" data-who="c" data-i="${i}" aria-label="${s[0]}: colleague's position"></label></div>`).join("")}</div>
+      <div class="readout" id="my-out" aria-live="polite"></div>`;
+    const x0 = 150, x1 = 640, X = v => x0 + (x1 - x0) * v / 100;
+    const draw = () => {
+      let s = "";
+      SC.forEach((sc, i) => {
+        const y = 40 + i * 55, a = X(you[i]), b = X(col[i]);
+        s += T(10, y + 5, sc[0], { a: "start", s: 13, w: 700 });
+        s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#e0e0e0" stroke-width="6" stroke-linecap="round"/>`;
+        if (Math.abs(a - b) > 1) s += `<line x1="${Math.min(a, b)}" y1="${y}" x2="${Math.max(a, b)}" y2="${y}" stroke="${Math.abs(you[i] - col[i]) >= 40 ? "#dc2626" : "#9fd8d8"}" stroke-width="6"/>`;
+        s += T(x0, y + 22, sc[1], { a: "start", s: 10, f: C.grey }) + T(x1, y + 22, sc[2], { a: "end", s: 10, f: C.grey });
+        s += `<circle cx="${b}" cy="${y}" r="8" fill="#c27803"/><circle cx="${a}" cy="${y}" r="8" fill="${C.teal}" stroke="#fff" stroke-width="2"/>`;
+      });
+      root.querySelector("#my-svg").innerHTML = s;
+      const gaps = SC.map((sc, i) => [sc, Math.abs(you[i] - col[i])]).filter(g => g[1] >= 20).sort((p, q) => q[1] - p[1]).slice(0, 3);
+      root.querySelector("#my-out").innerHTML = gaps.length
+        ? `<p><strong>Your biggest gaps:</strong></p><ul>${gaps.map(g => `<li><strong>${g[0][0]}</strong>: ${g[0][3]}</li>`).join("")}</ul><p class="meta">Position is relative: the gap between you matters more than where either of you stands. Meyer's scales come from her teaching and consulting experience, not from tested research.</p>`
+        : `<p>Move the sliders. Large gaps (shown in red) are where misunderstandings are most likely, and where it helps most to agree on rules together.</p>`;
+    };
+    root.querySelectorAll("#my-ctl input").forEach(r => r.addEventListener("input", () => { (r.dataset.who === "y" ? you : col)[+r.dataset.i] = +r.value; draw(); }));
+    draw();
+  }
+};
+
+// Module 3: compare Hofstede scores for up to five countries (official data)
+WIDGETS.hofstede = function (root) {
+  const DIMS = [["Power", "distance"], ["Individualism", ""], ["Masculinity", ""], ["Uncertainty", "avoidance"], ["Long-term", "orientation"], ["Indulgence", ""]];
+  const DIMNAMES = ["power distance", "individualism", "masculinity", "uncertainty avoidance", "long-term orientation", "indulgence"];
+  const COLS = ["#069494", "#1a1a1a", "#c27803", "#7a7a7a", "#2f6db5"];
+  const DEFS = [
+    ["Power distance", "How far less powerful people accept and expect that power is distributed unequally.", "Low: flat hierarchies, managers consult staff.", "High: clear hierarchies, managers decide."],
+    ["Individualism", "Whether people define themselves as \"I\" or as part of a \"we\" group.", "Low: loyalty to the group, relationships first.", "High: independence, task first."],
+    ["Masculinity", "Whether a society is driven by competition and success or by caring for others and quality of life.", "Low: consensus, care, work–life balance.", "High: competition, achievement, success."],
+    ["Uncertainty avoidance", "How uncomfortable people feel with ambiguity and the unknown.", "Low: tolerance of ambiguity, few rules.", "High: need for rules, structure and planning."],
+    ["Long-term orientation", "Whether a society focuses on the future or on the past and present.", "Low: tradition, quick results.", "High: persistence, saving, adapting."],
+    ["Indulgence", "How freely people satisfy their desires and enjoy life.", "Low: restraint, strict social norms.", "High: leisure, freedom, optimism."]
+  ];
+  const MAX = 5, byName = Object.fromEntries(HOFSTEDE.map(r => [r[0], r]));
+  let sel = ["Finland", "Sweden", "Germany", "Japan", "Brazil"];
+  const opts = g => HOFSTEDE.filter(r => r[1] === g).map(r => `<option value="${r[0]}">${r[0]}</option>`).join("");
+  root.innerHTML = `<h3>Compare countries</h3>
+    <p>Choose up to five countries. The chart shows their scores on Hofstede's six dimensions.</p>
+    <div class="hf-ctl">
+      <label for="hf-sel" class="sr">Country</label>
+      <select id="hf-sel"><option value="">Choose a country…</option><optgroup label="Countries">${opts("c")}</optgroup><optgroup label="Regions and groups within countries">${opts("g")}</optgroup></select>
+      <button class="btn" id="hf-add">Add</button>
+    </div>
+    <div class="hf-chips" id="hf-chips"></div>
+    <p class="meta">Point at a bar or a dimension name to see what the dimension means.</p>
+    <div class="scroll hf-wrap"><svg id="hf-svg" viewBox="0 0 680 360" role="img" aria-label="Bar chart of Hofstede scores for the chosen countries"></svg><div class="hf-tip" id="hf-tip" role="tooltip" hidden></div></div>
+    <div class="readout" id="hf-out" aria-live="polite"></div>
+    <div class="scroll"><table id="hf-table"></table></div>`;
+  const svg = root.querySelector("#hf-svg");
+  const draw = () => {
+    const x0 = 50, x1 = 670, yb = 290, yt = 30, top = 115, Y = v => yb - (yb - yt) * v / top;
+    const gw = (x1 - x0) / 6, n = sel.length, bw = Math.min(18, (gw - 16) / Math.max(n, 1));
+    let s = "";
+    [0, 25, 50, 75, 100].forEach(v => s += `<line x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}" stroke="#e0e0e0" stroke-width="1"${v === 100 ? ' stroke-dasharray="4 3"' : ""}/>` + T(x0 - 8, Y(v) + 4, v, { a: "end", f: C.grey, s: 11 }));
+    s += `<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="${C.grey}" stroke-width="1.5"/>`;
+    DIMS.forEach((d, i) => {
+      const gx = x0 + i * gw, start = gx + (gw - n * bw) / 2;
+      s += `<g data-dim="${i}" tabindex="0" class="hf-lab"><rect x="${gx + 4}" y="${yb + 6}" width="${gw - 8}" height="40" fill="transparent"/>` + T(gx + gw / 2, yb + 22, d[0], { s: 12, w: 700 }) + (d[1] ? T(gx + gw / 2, yb + 38, d[1], { s: 12, w: 700 }) : "") + `</g>`;
+      sel.forEach((c, k) => {
+        const v = byName[c][i + 2], x = start + k * bw;
+        if (v === null) { s += T(x + bw / 2, yb - 6, "–", { f: COLS[k], s: 12, w: 700 }); return; }
+        s += `<rect x="${x + 1}" y="${Y(v)}" width="${bw - 2}" height="${yb - Y(v)}" fill="${COLS[k]}" data-dim="${i}" data-c="${c}" data-v="${v}"/>`;
+        s += T(x + bw / 2, Y(v) - 4, v, { s: 10, f: COLS[k], w: 700 });
+      });
+    });
+    svg.innerHTML = s;
+    root.querySelector("#hf-chips").innerHTML = sel.map((c, k) => `<span class="chip"><span class="sw" style="background:${COLS[k]}"></span>${c}<button data-rm="${c}" aria-label="Remove ${c}">×</button></span>`).join("") || "<span class='meta'>No countries chosen.</span>";
+    root.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => { sel = sel.filter(x => x !== b.dataset.rm); draw(); }));
+    root.querySelector("#hf-add").disabled = sel.length >= MAX;
+    // table
+    root.querySelector("#hf-table").innerHTML = `<tr><th>Country</th>${DIMNAMES.map(d => `<th>${d[0].toUpperCase() + d.slice(1)}</th>`).join("")}</tr>` +
+      sel.map(c => `<tr><td>${c}</td>${byName[c].slice(2).map(v => `<td>${v === null ? "no data" : v}</td>`).join("")}</tr>`).join("");
+    // readout
+    let best = null;
+    DIMNAMES.forEach((d, i) => {
+      const vals = sel.map(c => [c, byName[c][i + 2]]).filter(x => x[1] !== null);
+      if (vals.length < 2) return;
+      vals.sort((a, b) => a[1] - b[1]);
+      const gap = vals[vals.length - 1][1] - vals[0][1];
+      if (!best || gap > best.gap) best = { d, gap, lo: vals[0], hi: vals[vals.length - 1] };
+    });
+    const missing = sel.filter(c => byName[c].slice(2).some(v => v === null));
+    root.querySelector("#hf-out").innerHTML =
+      (best ? `<p>The largest gap among your choices is on <strong>${best.d}</strong>: ${best.hi[0]} ${best.hi[1]}, ${best.lo[0]} ${best.lo[1]}.</p>` : "<p>Choose at least two countries to compare.</p>") +
+      (missing.length ? `<p>A dash (–) means there is no score for that dimension: ${missing.join(", ")}.</p>` : "") +
+      `<p class="meta">These are country averages. They describe differences between countries, not the people you will meet. Scores are relative, and a few are above 100.</p>`;
+  };
+  const tip = root.querySelector("#hf-tip"), wrap = root.querySelector(".hf-wrap");
+  const tipHtml = el => {
+    const d = DEFS[+el.dataset.dim];
+    return (el.dataset.c ? `<div class="hf-val">${el.dataset.c}: ${el.dataset.v}</div>` : "") +
+      `<strong>${d[0]}</strong><p>${d[1]}</p><p class="hf-lh">${d[2]}<br>${d[3]}</p>`;
+  };
+  const place = (x, y) => { const tw = tip.offsetWidth, th = tip.offsetHeight, vw = window.innerWidth; let l = x + 14, t = y - th - 12; if (l + tw > vw - 8) l = x - tw - 14; if (t < 8) t = y + 18; tip.style.left = Math.max(8, l) + "px"; tip.style.top = t + "px"; };
+  const show = (el, x, y) => { tip.innerHTML = tipHtml(el); tip.hidden = false; place(x, y); };
+  const hide = () => { tip.hidden = true; };
+  svg.addEventListener("pointermove", e => { const el = e.target.closest("[data-dim]"); if (el) show(el, e.clientX, e.clientY); else hide(); });
+  svg.addEventListener("pointerdown", e => { const el = e.target.closest("[data-dim]"); if (el) show(el, e.clientX, e.clientY); });
+  svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide(); });
+  svg.addEventListener("focusin", e => { const el = e.target.closest("[data-dim]"); if (!el) return; const b = el.getBoundingClientRect(); show(el, b.left + b.width / 2, b.top); });
+  svg.addEventListener("focusout", hide);
+  root.querySelector("#hf-add").addEventListener("click", () => {
+    const v = root.querySelector("#hf-sel").value;
+    if (!v || sel.includes(v) || sel.length >= MAX) return;
+    sel.push(v); root.querySelector("#hf-sel").value = ""; draw();
+  });
+  draw();
+};
+
+// Module 6: the traditional U-curve with hover explanations
+WIDGETS.ucurve = function (root) {
+  const S = [
+    ["Honeymoon", "Excitement and curiosity. Everything is new, and differences feel interesting or charming.", "\u201CEverything here is fascinating!\u201D"],
+    ["Crisis", "Daily difficulties pile up: language, rules, paperwork, loneliness. People often feel frustrated, anxious or homesick, and differences now feel irritating. This is the stage Oberg called culture shock.", "\u201CWhy does everything have to be so difficult here?\u201D"],
+    ["Recovery", "People learn the language and the unwritten rules. Problems feel smaller, and humour returns.", "\u201CI'm starting to understand how things work.\u201D"],
+    ["Adjustment", "People function comfortably and can enjoy the new culture, without giving up their own.", "\u201CThis feels like one of my homes now.\u201D"]
+  ];
+  const x0 = 70, x1 = 650, yb = 280, yt = 50, bw = (x1 - x0) / 4;
+  // smooth U: high start, dip in band 2, recovery, high end
+  const pts = [[x0 + 8, 85], [x0 + bw * 0.5, 75], [x0 + bw, 120], [x0 + bw * 1.5, 225], [x0 + bw * 2, 205], [x0 + bw * 2.5, 150], [x0 + bw * 3, 112], [x0 + bw * 3.5, 95], [x1 - 8, 90]];
+  let path = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    path += ` C${c1.join(",")} ${c2.join(",")} ${p2.join(",")}`;
+  }
+  const mark = [1, 3, 5, 7].map(i => pts[i]);
+  root.innerHTML = `<h3>The traditional culture shock curve</h3>
+    <div class="note"><strong>Why learn this curve?</strong><br><strong>It is worth knowing</strong> because you will meet it: in textbooks, orientation sessions and training at work.<br><strong>It is worth testing</strong> because the evidence for it is thin. Many people find the start the hardest time and never have a honeymoon.</div>
+    <p class="meta">Point at a stage, or tap it, to read what it describes. You can also use the Tab key.</p>
+    <div class="scroll hf-wrap"><svg id="uc-svg" viewBox="0 0 680 340" role="img" aria-label="The U-curve of adjustment with four stages"></svg><div class="hf-tip" id="uc-tip" hidden></div></div>`;
+  const svg = root.querySelector("#uc-svg"), tip = root.querySelector("#uc-tip"), wrap = root.querySelector(".hf-wrap");
+  let s = ARROW;
+  S.forEach((st, i) => {
+    const bx = x0 + i * bw;
+    s += `<g class="uc-band" data-i="${i}" tabindex="0" role="button" aria-label="${st[0]}: ${st[1]}">
+      <rect x="${bx}" y="${yt - 22}" width="${bw}" height="${yb - yt + 22}" fill="${i % 2 ? "#ffffff" : "#f5f5f5"}" class="uc-bg"/>
+      ${T(bx + bw / 2, yt - 6, `${i + 1}. ${st[0]}`, { w: 700, s: 13 })}</g>`;
+  });
+  s += `<line x1="${x0}" y1="${yb}" x2="${x1 + 12}" y2="${yb}" stroke="${C.grey}" stroke-width="1.5" marker-end="url(#wah)"/><line x1="${x0}" y1="${yb}" x2="${x0}" y2="${yt - 26}" stroke="${C.grey}" stroke-width="1.5" marker-end="url(#wah)"/>`;
+  s += T(360, yb + 26, "Time in the new culture", { f: C.grey, s: 13 });
+  s += `<text x="30" y="${(yt + yb) / 2}" text-anchor="middle" font-size="13" fill="${C.grey}" transform="rotate(-90 30 ${(yt + yb) / 2})">Mood and satisfaction</text>`;
+  s += T(x0 - 8, yt + 4, "High", { a: "end", f: C.grey, s: 11 }) + T(x0 - 8, yb - 4, "Low", { a: "end", f: C.grey, s: 11 });
+  s += `<path d="${path}" fill="none" stroke="${C.teal}" stroke-width="4" stroke-linejoin="round" pointer-events="none"/>`;
+  mark.forEach((p, i) => s += `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${C.teal}" pointer-events="none" class="uc-dot" data-i="${i}"/>`);
+  s += T(360, yb + 46, "Illustration of the traditional model, not data", { f: C.grey, s: 11 });
+  svg.innerHTML = s;
+  const place = (x, y) => { const tw = tip.offsetWidth, th = tip.offsetHeight, vw = window.innerWidth; let l = x + 14, t = y - th - 12; if (l + tw > vw - 8) l = x - tw - 14; if (t < 8) t = y + 18; tip.style.left = Math.max(8, l) + "px"; tip.style.top = t + "px"; };
+  const show = (i, x, y) => {
+    const st = S[i];
+    tip.innerHTML = `<div class="hf-val">Stage ${i + 1} of 4</div><strong>${st[0]}</strong><p>${st[1]}</p><p class="hf-lh">${st[2]}</p>`;
+    tip.hidden = false; place(x, y);
+    svg.querySelectorAll(".uc-band").forEach(g => g.classList.toggle("on", +g.dataset.i === i));
+    svg.querySelectorAll(".uc-dot").forEach(d => d.setAttribute("r", +d.dataset.i === i ? 10 : 7));
+  };
+  const hide = () => { tip.hidden = true; svg.querySelectorAll(".uc-band").forEach(g => g.classList.remove("on")); svg.querySelectorAll(".uc-dot").forEach(d => d.setAttribute("r", 7)); };
+  svg.addEventListener("pointermove", e => { const g = e.target.closest(".uc-band"); if (g) show(+g.dataset.i, e.clientX, e.clientY); else hide(); });
+  svg.addEventListener("pointerdown", e => { const g = e.target.closest(".uc-band"); if (g) show(+g.dataset.i, e.clientX, e.clientY); });
+  svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide(); });
+  svg.addEventListener("focusin", e => { const g = e.target.closest(".uc-band"); if (g) { const b = g.getBoundingClientRect(); show(+g.dataset.i, b.left + b.width / 2, b.top + 40); } });
+  svg.addEventListener("focusout", hide);
+};
+
+
+
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const toTop = () => window.scrollTo({ top: $("nav.tabs-bar").offsetTop, behavior: "smooth" });
+
+// Tabs
+function showTab(id) {
+  $$(".tab-btn").forEach(b => { const on = b.dataset.tab === id; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
+  $$(".panel").forEach(p => p.classList.toggle("active", p.id === id));
+  toTop();
+}
+$$(".tab-btn").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+
+// Module overview
+$("#module-map").innerHTML = MODULES.map(m =>
+  `<div class="card"><div class="meta">Module ${m.id}</div><h3><a href="#" data-open="${m.id}">${m.title}</a></h3><p style="margin:4px 0;color:var(--lab-grey-mid)">${m.intro}</p></div>`).join("");
+$$("[data-open]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); showModule(+a.dataset.open); showTab("modules"); }));
+
+// Modules
+const WTITLE = { hofstede: "Compare countries on Hofstede's dimensions", lewis: "Try it: place yourself on the Lewis triangle", ucurve: "The traditional culture shock curve", meyer: "Try it: compare yourself and a colleague on Meyer's eight scales" };
+$("#mod-list").innerHTML = MODULES.map(m => `<button class="mod-btn" data-mod="${m.id}"><small>Module ${m.id}</small>${m.title}</button>`).join("");
+$$(".mod-btn").forEach(b => b.addEventListener("click", () => { showModule(+b.dataset.mod); toTop(); }));
+function showModule(id) {
+  const m = MODULES.find(x => x.id === id);
+  const vids = (VIDEOS[id] || []).filter(v => v[1]);
+  const acc = (title, inner, cls = "") => `<details class="acc ${cls}"><summary>${title}</summary><div class="acc-body">${inner}</div></details>`;
+  $$(".mod-btn").forEach(b => b.classList.toggle("active", +b.dataset.mod === id));
+  let h = `<div class="card"><div class="meta">Module ${m.id}</div><h2>${m.title}</h2><p>${m.intro}</p></div>`;
+  h += `<div class="acc-tools"><button class="acc-toggle" data-open="1">Open all</button><button class="acc-toggle" data-open="0">Close all</button></div>`;
+  if (vids.length) h += acc(vids.length > 1 ? `Videos (${vids.length})` : "Video", `<div class="vgrid">${vids.map(v => `<div><h4>${v[0]}</h4><div class="video"><iframe src="https://drive.google.com/file/d/${v[1]}/preview" title="${v[0]}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>`).join("")}</div>`);
+  const talks = TALKS[id] || [];
+  if (talks.length) h += acc(talks.length > 1 ? `TED talks (${talks.length})` : "TED talk", `<p>Optional: longer talks on topics in this module.</p><div class="vgrid">${talks.map(t => `<div><h4>${t[0]}</h4><div class="video"><iframe src="https://embed.ted.com/talks/lang/en/${t[4]}" title="${t[1]}: ${t[0]}" allowfullscreen loading="lazy"></iframe></div><p class="meta" style="font-weight:400">${t[1]}, ${t[2]}, ${t[3]}. <a href="https://www.ted.com/talks/${t[4]}" target="_blank" rel="noopener">Watch on TED.com</a></p></div>`).join("")}</div>`);
+  h += acc("Reading", m.reading, "reading");
+  (FIGS[m.id] || []).forEach(f => {
+    const t = f.widget ? WTITLE[f.widget] : (f.svg.match(/<title>([^<]*)<\/title>/) || [, "Figure"])[1];
+    const n = f.cap.match(/^Figure \d+/)[0];
+    h += acc(f.widget ? t : `${n}: ${t}`, f.widget
+      ? `<figure class="widget fig-in"><div data-w="${f.widget}"></div><figcaption>${f.cap}</figcaption></figure>`
+      : `<figure class="fig-in"><div class="scroll">${f.svg}</div><figcaption>${f.cap}</figcaption></figure>`);
+  });
+  h += acc("Think critically", `<div class="note">${m.critical}</div>`);
+  h += acc("Put it into practice", `<p class="skill"><strong>Skill:</strong> ${m.practice.skill}</p><p><strong>Try it:</strong> ${m.practice.task}</p><p><strong>Notice:</strong> ${m.practice.notice}</p>`, "practice");
+  h += `<div class="card" style="margin-top:20px"><p style="margin:0">Next step: <a href="#" id="to-quiz">do the Module ${m.id} quiz</a>.</p></div>`;
+  $("#module-view").innerHTML = h;
+  $$("#module-view [data-w]").forEach(el => WIDGETS[el.dataset.w](el));
+  $$("#module-view .acc-toggle").forEach(b => b.addEventListener("click", () => $$("#module-view details.acc").forEach(d => d.open = b.dataset.open === "1")));
+  $("#to-quiz").addEventListener("click", e => { e.preventDefault(); startQuiz(String(m.id)); showTab("quiz"); });
+}
+showModule(1);
+
+// Quiz
+const PER = 3;
+$("#quiz-pick").innerHTML = MODULES.map(m => `<button data-set="${m.id}">Module ${m.id}</button>`).join("") + `<button data-set="all">All modules (${MODULES.length * PER} questions)</button>`;
+$$("#quiz-pick button").forEach(b => b.addEventListener("click", () => startQuiz(b.dataset.set)));
+let current = { set: "1", qs: [], answered: 0, correct: 0 };
+function startQuiz(set) {
+  const qs = set === "all"
+    ? shuffle(MODULES.flatMap(m => shuffle(m.quiz).slice(0, PER).map(q => ({ ...q, mod: m.id }))))
+    : MODULES.find(x => x.id === +set).quiz.map(q => ({ ...q, mod: +set }));
+  current = { set, qs, answered: 0, correct: 0 };
+  $$("#quiz-pick button").forEach(b => b.classList.toggle("active", b.dataset.set === set));
+  $("#quiz-view").innerHTML = qs.map((q, qi) => {
+    const opts = shuffle(q.o.map((t, i) => ({ t, ok: i === q.a })));
+    return `<div class="q" data-qi="${qi}"><div class="meta">Question ${qi + 1}${set === "all" ? ` · Module ${q.mod}` : ""}</div><div class="q-text">${q.q}</div>` +
+      opts.map(o => `<button class="opt" data-ok="${o.ok}">${o.t}</button>`).join("") + `<div class="fb-slot"></div></div>`;
+  }).join("");
+  $$("#quiz-view .q").forEach(qEl => {
+    const q = current.qs[+qEl.dataset.qi];
+    qEl.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", () => {
+      const ok = btn.dataset.ok === "true";
+      qEl.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (b.dataset.ok === "true") b.classList.add("correct"); });
+      if (!ok) btn.classList.add("incorrect");
+      current.answered++; if (ok) current.correct++;
+      qEl.querySelector(".fb-slot").innerHTML = `<div class="fb ${ok ? "ok" : "no"}"><strong>${ok ? "Correct." : "Not quite."}</strong> ${q.e}</div>`;
+      updateScore();
+    }));
+  });
+  updateScore();
+}
+function updateScore() {
+  const { answered, correct, qs, set } = current;
+  const done = answered === qs.length;
+  $("#score").innerHTML = `<span>${set === "all" ? "All modules" : "Module " + set}: ${correct} / ${qs.length} correct${done ? " · Finished" : ` · ${qs.length - answered} left`}</span><button class="btn" id="restart">Start again</button>`;
+  $("#restart").addEventListener("click", () => startQuiz(set));
+}
+startQuiz("1");
+
+// Key terms
+function showTerms() {
+  const q = $("#term-q").value.trim().toLowerCase();
+  const rows = TERMS.filter(t => !q || t[0].toLowerCase().includes(q) || t[1].toLowerCase().includes(q));
+  $("#term-table").innerHTML = `<tr><th>Term</th><th>Definition</th><th>Module</th></tr>` +
+    (rows.map(t => `<tr><td><strong>${t[0]}</strong></td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join("") || `<tr><td colspan="3">No terms found.</td></tr>`);
+  $("#term-n").textContent = q ? `${rows.length} of ${TERMS.length} terms` : `${TERMS.length} terms`;
+}
+$("#term-q").addEventListener("input", showTerms);
+showTerms();
+
+// Sources
+$("#source-list").innerHTML = SOURCES.map(s => `<li>${s}</li>`).join("");
+
+</script>
+</body>
+</html>
