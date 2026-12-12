@@ -185,13 +185,14 @@ footer a { color: var(--lab-footer-text); }
   .hero h1 { font-size: 1.9rem; }
 }
 
-.video { position: relative; padding-top: 56.25%; margin-bottom: 12px; background: #000; }
+.video { position: relative; padding-top: 56.25%; margin-bottom: 12px; background: #000; border: 2px solid var(--lab-teal); }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.vgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.vgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.vgrid > div { width: 100%; max-width: 880px; margin: 0 auto; text-align: center; }
 .vgrid h4 { margin: 0 0 8px; }
 .reading h4 { margin-top: 28px; font-size: 1.125rem; }
 .reading h4:first-child { margin-top: 0; }
-@media (max-width: 768px) { .vgrid { grid-template-columns: 1fr; } }
+
 .prose { max-width: none; }
 .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
 .mod-list { background: var(--lab-white); border: 1px solid var(--lab-grey-border); position: sticky; top: 72px; }
@@ -1158,8 +1159,24 @@ const $$ = s => document.querySelectorAll(s);
 const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 const toTop = () => window.scrollTo({ top: $("nav.tabs-bar").offsetTop, behavior: "smooth" });
 
+// Videos: remember players the user has clicked into, and replace them with fresh copies to stop playback
+const played = new Set();
+const notePlayer = () => { const a = document.activeElement; if (a && a.tagName === "IFRAME") played.add(a); };
+window.addEventListener("blur", () => setTimeout(notePlayer, 0));
+setInterval(notePlayer, 700);
+// stopVideos(): stop all; stopVideos(el, false): stop all except those in el; stopVideos(el, true): stop only those in el
+function stopVideos(el, inside = false) {
+  notePlayer();
+  played.forEach(f => {
+    if (el && el.contains(f) !== inside) return;
+    if (f.isConnected) f.replaceWith(f.cloneNode()); // removing the old player stops it, even in a closed section
+    played.delete(f);
+  });
+}
+
 // Tabs
 function showTab(id) {
+  stopVideos();
   $$(".tab-btn").forEach(b => { const on = b.dataset.tab === id; b.classList.toggle("active", on); b.setAttribute("aria-selected", on); });
   $$(".panel").forEach(p => p.classList.toggle("active", p.id === id));
   toTop();
@@ -1198,6 +1215,7 @@ function showModule(id) {
   h += `<div class="card" style="margin-top:20px"><p style="margin:0">Next step: <a href="#" id="to-quiz">do the Module ${m.id} quiz</a>.</p></div>`;
   $("#module-view").innerHTML = h;
   $$("#module-view [data-w]").forEach(el => WIDGETS[el.dataset.w](el));
+  $$("#module-view details.acc").forEach(d => d.addEventListener("toggle", () => stopVideos(d, !d.open)));
   $$("#module-view .acc-toggle").forEach(b => b.addEventListener("click", () => $$("#module-view details.acc").forEach(d => d.open = b.dataset.open === "1")));
   $("#to-quiz").addEventListener("click", e => { e.preventDefault(); startQuiz(String(m.id)); showTab("quiz"); });
 }
