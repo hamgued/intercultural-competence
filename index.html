@@ -265,7 +265,6 @@ details.practice { border-left: 4px solid var(--lab-teal); }
   <div class="card prose">
     <h3>How this course works</h3>
     <p>The course has two aims that belong together. The first is <strong>understanding</strong>: the models that describe cultural difference, and what they leave out. The second is <strong>practice</strong>: skills you can use in real encounters, such as checking understanding, describing before you judge, and making expectations explicit.</p>
-    <p>Each module covers the topic of one class. Study it before the class, so that class time can be used for discussion and group work.</p>
     <h3>How to use the modules</h3>
     <ol>
       <li>Watch the module video.</li>
@@ -292,12 +291,9 @@ details.practice { border-left: 4px solid var(--lab-teal); }
 <section class="panel" id="terms">
   <h2>Key terms</h2>
   <div class="card prose">
-    <p>Short definitions of the key terms in this coursebook. The last column shows the module where each term appears.</p>
-    <label for="term-q" class="ctl">Search</label>
-    <input type="search" id="term-q" class="term-q" placeholder="Type a term, for example values">
-    <p class="meta" id="term-n"></p>
-    <div class="table-scroll"><table id="term-table"></table></div>
+    <p>Short definitions of the key terms in this coursebook, grouped by module.</p>
   </div>
+  <div id="term-view"></div>
 </section>
 
 <section class="panel" id="quiz">
@@ -1258,16 +1254,12 @@ function updateScore() {
 }
 startQuiz("1");
 
-// Key terms
-function showTerms() {
-  const q = $("#term-q").value.trim().toLowerCase();
-  const rows = TERMS.filter(t => !q || t[0].toLowerCase().includes(q) || t[1].toLowerCase().includes(q));
-  $("#term-table").innerHTML = `<tr><th>Term</th><th>Definition</th><th>Module</th></tr>` +
-    (rows.map(t => `<tr><td><strong>${t[0]}</strong></td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join("") || `<tr><td colspan="3">No terms found.</td></tr>`);
-  $("#term-n").textContent = q ? `${rows.length} of ${TERMS.length} terms` : `${TERMS.length} terms`;
-}
-$("#term-q").addEventListener("input", showTerms);
-showTerms();
+// Key terms, grouped by module
+$("#term-view").innerHTML = MODULES.map(m => {
+  const rows = TERMS.filter(t => +t[2] === m.id);
+  return `<details class="acc"><summary>Module ${m.id}: ${m.title} (${rows.length} terms)</summary><div class="acc-body"><div class="table-scroll"><table><tr><th>Term</th><th>Definition</th></tr>` +
+    rows.map(t => `<tr><td><strong>${t[0]}</strong></td><td>${t[1]}</td></tr>`).join("") + `</table></div></div></details>`;
+}).join("");
 
 // Sources
 $("#source-list").innerHTML = SOURCES.map(s => `<li>${s}</li>`).join("");
