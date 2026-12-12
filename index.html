@@ -713,7 +713,7 @@ MODULES.push({
 // Videos: add the YouTube video ID (the part after "v=") to show a player in the module.
 const VIDEOS = {
   1: [["What is culture?", "1Mv2gHc3-OZ-2QxCeBNbussAUOMe6R_O-"]],
-  2: [["Stereotypes", "1u72yLSBSdt0IDL4LhjxN3xiWJ0PJSENj"], ["Representation and the single story", "187i8Wiyr7BbRfDPFB6rIOrNof7nJDcye"], ["Identity", "1RmV1I2kaS_7PDXgk2dSOVoF68dHhI13u"]],
+  2: [["Stereotypes", "1u72yLSBSdt0IDL4LhjxN3xiWJ0PJSENj"], ["Representation and the single story", "187i8Wiyr7BbRfDPFB6rIOrNof7nJDcye"], ["Identity", "1RmV1I2kaS_7PDXgk2dSOVoF68dHhI13u"], ["Remove labels this Ramadan", "84OT0NLlqfM", "yt", "Coca-Cola Middle East, 2015"], ["All that we share", "jD8tjhVO1Tc", "yt", "TV 2 (Denmark), 2017"]],
   3: [["Hofstede's dimensions", "1B6hJ63PtLRTpJqWMK3vnBuWVAc-NNoLV"]],
   4: [["High and low context", "1dT8c75uyA3At2LltjjOAYJoN75Ce_bZR"], ["Lewis communication styles", "1zMCX0coZyEnWxD7ImAo9cP_CgnUKTrDf"], ["Communication accommodation", "1J8_4Yh28y8mRkw1Ugclt4e9s3j3TX5Ik"], ["Face and politeness", "1M4q-fp6-Y8GYX3H7Pkj3H4bJhYGfovHv"]],
   5: [["Culture shock and adaptation", "16YjyfB4ds95jwEp0_P5IGyX44-o7vPe_"], ["Bennett: cultural difference", "14WYbhU02IZyN4EUPoFQjrnD3c9eB8FSz"]],
@@ -1153,7 +1153,7 @@ function showModule(id) {
   $$(".mod-btn").forEach(b => b.classList.toggle("active", +b.dataset.mod === id));
   let h = `<div class="card"><div class="meta">Module ${m.id}</div><h2>${m.title}</h2><p>${m.intro}</p></div>`;
   h += `<div class="acc-tools"><button class="acc-toggle" data-open="1">Open all</button><button class="acc-toggle" data-open="0">Close all</button></div>`;
-  if (vids.length) h += acc(vids.length > 1 ? `Videos (${vids.length})` : "Video", `<div class="vgrid">${vids.map(v => `<div><h4>${v[0]}</h4><div class="video"><iframe src="https://drive.google.com/file/d/${v[1]}/preview" title="${v[0]}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>`).join("")}</div>`);
+  if (vids.length) h += acc(vids.length > 1 ? `Videos (${vids.length})` : "Video", `<div class="vgrid">${vids.map(v => `<div><h4>${v[0]}</h4><div class="video"><iframe src="${v[2] === "yt" ? `https://www.youtube-nocookie.com/embed/${v[1]}` : `https://drive.google.com/file/d/${v[1]}/preview`}" title="${v[0]}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>${v[3] ? `<p class="meta" style="font-weight:400">${v[3]}</p>` : ""}</div>`).join("")}</div>`);
   const talks = TALKS[id] || [];
   if (talks.length) h += acc(talks.length > 1 ? `TED talks (${talks.length})` : "TED talk", `<p>Optional: longer talks on topics in this module. The links open on TED.com.</p><ul>${talks.map(t => `<li><a href="https://www.ted.com/talks/${t[4]}" target="_blank" rel="noopener">${t[0]}</a>: ${t[1]}, ${t[2]}, ${t[3]}</li>`).join("")}</ul>`);
   h += acc("Reading", m.reading, "reading");
