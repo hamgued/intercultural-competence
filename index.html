@@ -1148,12 +1148,15 @@ $("#mod-list").innerHTML = MODULES.map(m => `<button class="mod-btn" data-mod="$
 $$(".mod-btn").forEach(b => b.addEventListener("click", () => { showModule(+b.dataset.mod); toTop(); }));
 function showModule(id) {
   const m = MODULES.find(x => x.id === id);
-  const vids = (VIDEOS[id] || []).filter(v => v[1]);
+  const allv = (VIDEOS[id] || []).filter(v => v[1]);
+  const vids = allv.filter(v => v[2] !== "yt"), more = allv.filter(v => v[2] === "yt");
+  const grid = list => `<div class="vgrid">${list.map(v => `<div><h4>${v[0]}</h4><div class="video"><iframe src="${v[2] === "yt" ? `https://www.youtube-nocookie.com/embed/${v[1]}` : `https://drive.google.com/file/d/${v[1]}/preview`}" title="${v[0]}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>${v[3] ? `<p class="meta" style="font-weight:400">${v[3]}</p>` : ""}</div>`).join("")}</div>`;
   const acc = (title, inner, cls = "") => `<details class="acc ${cls}"><summary>${title}</summary><div class="acc-body">${inner}</div></details>`;
   $$(".mod-btn").forEach(b => b.classList.toggle("active", +b.dataset.mod === id));
   let h = `<div class="card"><div class="meta">Module ${m.id}</div><h2>${m.title}</h2><p>${m.intro}</p></div>`;
   h += `<div class="acc-tools"><button class="acc-toggle" data-open="1">Open all</button><button class="acc-toggle" data-open="0">Close all</button></div>`;
-  if (vids.length) h += acc(vids.length > 1 ? `Videos (${vids.length})` : "Video", `<div class="vgrid">${vids.map(v => `<div><h4>${v[0]}</h4><div class="video"><iframe src="${v[2] === "yt" ? `https://www.youtube-nocookie.com/embed/${v[1]}` : `https://drive.google.com/file/d/${v[1]}/preview`}" title="${v[0]}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>${v[3] ? `<p class="meta" style="font-weight:400">${v[3]}</p>` : ""}</div>`).join("")}</div>`);
+  if (vids.length) h += acc(vids.length > 1 ? `Videos (${vids.length})` : "Video", grid(vids));
+  if (more.length) h += acc(more.length > 1 ? `More videos (${more.length})` : "More videos", grid(more));
   const talks = TALKS[id] || [];
   if (talks.length) h += acc(talks.length > 1 ? `TED talks (${talks.length})` : "TED talk", `<p>Optional: longer talks on topics in this module. The links open on TED.com.</p><ul>${talks.map(t => `<li><a href="https://www.ted.com/talks/${t[4]}" target="_blank" rel="noopener">${t[0]}</a>: ${t[1]}, ${t[2]}, ${t[3]}</li>`).join("")}</ul>`);
   h += acc("Reading", m.reading, "reading");
