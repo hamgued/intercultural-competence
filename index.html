@@ -1201,7 +1201,7 @@ function showModule(id) {
   h += `<div class="acc-tools"><button class="acc-toggle" data-open="1">Open all</button><button class="acc-toggle" data-open="0">Close all</button></div>`;
   if (vids.length) h += acc(vids.length > 1 ? `Videos (${vids.length})` : "Video", `<div class="vgrid">${vids.map(v => `<div><h4>${v[0]}</h4><div class="video"><iframe src="https://drive.google.com/file/d/${v[1]}/preview" title="${v[0]}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div></div>`).join("")}</div>`);
   const talks = TALKS[id] || [];
-  if (talks.length) h += acc(talks.length > 1 ? `TED talks (${talks.length})` : "TED talk", `<p>Optional: longer talks on topics in this module.</p><div class="vgrid">${talks.map(t => `<div><h4>${t[0]}</h4><div class="video"><iframe src="https://embed.ted.com/talks/lang/en/${t[4]}" title="${t[1]}: ${t[0]}" allowfullscreen loading="lazy"></iframe></div><p class="meta" style="font-weight:400">${t[1]}, ${t[2]}, ${t[3]}. <a href="https://www.ted.com/talks/${t[4]}" target="_blank" rel="noopener">Watch on TED.com</a></p></div>`).join("")}</div>`);
+  if (talks.length) h += acc(talks.length > 1 ? `TED talks (${talks.length})` : "TED talk", `<p>Optional: longer talks on topics in this module. The links open on TED.com.</p><ul>${talks.map(t => `<li><a href="https://www.ted.com/talks/${t[4]}" target="_blank" rel="noopener">${t[0]}</a>: ${t[1]}, ${t[2]}, ${t[3]}</li>`).join("")}</ul>`);
   h += acc("Reading", m.reading, "reading");
   (FIGS[m.id] || []).forEach(f => {
     const t = f.widget ? WTITLE[f.widget] : (f.svg.match(/<title>([^<]*)<\/title>/) || [, "Figure"])[1];
